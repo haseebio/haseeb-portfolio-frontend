@@ -15,6 +15,7 @@
 //   primaryKeyword, secondaryKeywords   — keyword targets, tracked here for the content calendar,
 //                                          not injected as a meta keywords tag (Google ignores it)
 //   seoTitle, metaDescription          — optional; the <title> tag (under ~60 chars) and meta description (under ~155)
+//   updated                            — optional; ISO date, used as dateModified in the schema
 //   faq                                 — [{ q, a }], rendered as its own section + FAQPage schema
 
 export const blogPosts = [
@@ -65,7 +66,7 @@ export const blogPosts = [
       { type: 'h', text: 'Planning and architecture come first' },
       {
         type: 'p',
-        text: `I decide how the system is built before I build it. I write down what the site must do, who uses it, what data it stores, and how the pages and the API fit together. That plan is the architecture.`,
+        text: `I decide the web architecture before I build anything. I write down what the site must do, who uses it, what data it stores, and how the pages and the API fit together. That plan is the architecture.`,
       },
       { type: 'p', text: `A plan usually covers:` },
       {
@@ -132,6 +133,11 @@ export const blogPosts = [
         type: 'p',
         text: `The full list, with source links, is on the [Projects page](/projects).`,
       },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Have a website or web app in mind? Send me a short description through the [Contact page](/contact). You can also check my live work on the [Projects page](/projects) first.`,
+      },
     ],
     faq: [
       {
@@ -162,51 +168,81 @@ export const blogPosts = [
   },
   {
     slug: 'hard-budget-cap-on-every-ai-call',
-    seoTitle: 'Why I Put a Hard Budget Cap on Every AI Call | haseebio',
+    seoTitle: 'AI API Rate Limiting: Why I Cap Every AI Call | haseebio',
     metaDescription:
-      'Every AI call in TicketHandler is capped at 10 a minute and 800 a day, enforced on the server. Here is why that rule exists and how to apply it.',
+      'AI API rate limiting in TicketHandler: 10 requests a minute and 800 a day, enforced on the server. Why the rule exists and how to apply it.',
     title: 'Why I Put a Hard Budget Cap on Every AI Call',
     excerpt:
       "Every AI call in TicketHandler is capped at 10 requests a minute and 800 a day, enforced server-side. Here's why that rule exists and how to apply it to your own AI feature.",
     date: '2026-07-15',
+    updated: '2026-11-11',
     readTime: '6 min read',
     tags: ['AI', 'Engineering', 'TicketHandler'],
     primaryKeyword: 'AI API rate limiting',
     secondaryKeywords: [
+      'LLM cost control',
       'Gemini API cost control',
-      'structured output JSON schema',
-      'prevent AI API runaway costs',
-      'LLM budget cap implementation',
+      'LLM rate limiting',
+      'LLM budget cap',
+      'structured output',
     ],
     body: [
       {
         type: 'p',
-        text: `Short answer: every AI call in [TicketHandler](/projects#tickethandler) is capped at 10 requests a minute and 800 a day, enforced on the server, no exceptions. If a request would go over that limit, the system rejects it before it reaches [Gemini](https://ai.google.dev/gemini-api/docs), not after. That one rule is the difference between an AI feature that's safe to leave running unattended and one that can quietly turn into a bill you don't notice until it's too late to stop.`,
+        text: `Short answer: every AI call in [TicketHandler](/projects#tickethandler) is capped at 10 requests a minute and 800 a day, enforced on the server, no exceptions.`,
+      },
+      {
+        type: 'p',
+        text: `That is my whole approach to AI API rate limiting. If a request would go over the limit, the system rejects it before it reaches [Gemini](https://ai.google.dev/gemini-api/docs), not after. That one rule is the difference between an AI feature that's safe to leave running unattended and one that can quietly turn into a bill you don't notice until it's too late to stop.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know the two rules I use for LLM cost control and how to apply them to your own AI feature.`,
       },
       { type: 'h', text: 'The problem nobody demos' },
       {
         type: 'p',
-        text: `Most AI feature demos skip the part that actually matters in production. TicketHandler — a support ticket triage system I built — auto-categorizes, prioritizes, and summarizes every incoming ticket using Gemini. That's fine at demo volume, a handful of test tickets typed in by hand. It stops being fine the moment real traffic hits, because nothing about a typical AI integration naturally slows down when usage spikes. The API will accept as many requests as you send it, for as long as your card keeps getting charged. Nobody puts that part in the pitch.`,
+        text: `Most AI feature demos skip the part that actually matters in production. TicketHandler — a support ticket triage system I built — auto-categorizes, prioritizes, and summarizes every incoming ticket using Gemini. That's fine at demo volume, a handful of test tickets typed in by hand.`,
+      },
+      {
+        type: 'p',
+        text: `It stops being fine the moment real traffic hits, because nothing about a typical AI integration naturally slows down when usage spikes. The API will accept as many requests as you send it, for as long as your card keeps getting charged. Nobody puts that part in the pitch.`,
       },
       { type: 'h', text: 'Rule one: never free text, always a schema' },
       {
         type: 'p',
-        text: `Every single AI call in TicketHandler returns one fixed [JSON schema](https://json-schema.org/) — category, priority, summary. No open-ended prompting, no parsing loosely-structured text and hoping it matches what the UI expects. That's not a style preference, it's a cost and reliability decision at the same time: structured output is shorter, which means fewer tokens, and it's predictable, which means the code calling it doesn't need a pile of defensive parsing logic for every possible way the model might phrase an answer.`,
+        text: `Every single AI call in TicketHandler returns structured output that follows one fixed [JSON schema](https://json-schema.org/) — category, priority, summary. No open-ended prompting, no parsing loosely-structured text and hoping it matches what the UI expects.`,
+      },
+      {
+        type: 'p',
+        text: `That's not a style preference, it's a cost and reliability decision at the same time. Structured output is shorter, which means fewer tokens. It's also predictable, which means the code calling it doesn't need a pile of defensive parsing logic for every possible way the model might phrase an answer.`,
       },
       { type: 'h3', text: "What happens when the model doesn't comply" },
       {
         type: 'p',
-        text: `If the model ever returns something that doesn't fit the schema, that's a defined failure case, not a silent bug three steps downstream. The request gets treated as failed and logged, the same way a database write failure or an API timeout would be — not retried forever, not swallowed. An AI call that fails loudly is much cheaper to fix than one that fails quietly and shows up as a support ticket about a support-ticket system.`,
+        text: `If the model ever returns something that doesn't fit the schema, that's a defined failure case, not a silent bug three steps downstream. The request gets treated as failed and logged, the same way a database write failure or an API timeout would be — not retried forever, not swallowed.`,
+      },
+      {
+        type: 'p',
+        text: `An AI call that fails loudly is much cheaper to fix than one that fails quietly and shows up as a support ticket about a support-ticket system.`,
       },
       { type: 'h', text: 'Rule two: hard caps, enforced server-side' },
       {
         type: 'p',
-        text: `Budget enforcement happens server-side, not as a UI suggestion someone could bypass by calling the API directly. The limits are hard: 10 AI requests per minute, 800 per day. Once you hit the ceiling, the system degrades gracefully — new tickets still get created, they just wait for manual triage instead of AI triage — instead of quietly running up a bill you find out about at the end of the month.`,
+        text: `Budget enforcement happens server-side, not as a UI suggestion someone could bypass by calling the API directly. The limits are hard: 10 AI requests per minute, 800 per day. That is Gemini API cost control in its simplest form: a ceiling the system cannot cross.`,
+      },
+      {
+        type: 'p',
+        text: `Once you hit the ceiling, the system degrades gracefully — new tickets still get created, they just wait for manual triage instead of AI triage — instead of quietly running up a bill you find out about at the end of the month.`,
       },
       { type: 'h3', text: "Why client-side limits don't count" },
       {
         type: 'p',
-        text: `A rate limit implemented only in the frontend is a suggestion, not a control. Anyone who opens the browser's network tab can see the request being made and replay it directly against your backend, skipping whatever UI logic was supposed to stop them. If a limit matters — and a budget cap always matters — it has to live on the server, checked before the request to the AI provider goes out, not after.`,
+        text: `A rate limit implemented only in the frontend is a suggestion, not a control. Anyone who opens the browser's network tab can see the request being made and replay it directly against your backend, skipping whatever UI logic was supposed to stop them.`,
+      },
+      {
+        type: 'p',
+        text: `If LLM rate limiting matters — and a budget cap always matters — it has to live on the server, checked before the request to the AI provider goes out, not after.`,
       },
       { type: 'h', text: 'Common mistakes when adding AI to a product' },
       {
@@ -221,7 +257,11 @@ export const blogPosts = [
       { type: 'h', text: 'What actually made this production-ready' },
       {
         type: 'p',
-        text: `Getting Gemini to categorize a ticket correctly is the easy 80%. The other 20% — budget caps, structured schemas, and 12 automated tests specifically covering the triage logic and budget enforcement — is what makes it something you could actually hand to a real support team without worrying it'll surprise you. None of that 20% shows up in a demo video. All of it is the reason the system is still predictable under real load.`,
+        text: `Getting Gemini to categorize a ticket correctly is the easy 80%. The other 20% — budget caps, structured schemas, and 12 automated tests specifically covering the triage logic and budget enforcement — is what makes it something you could actually hand to a real support team without worrying it'll surprise you.`,
+      },
+      {
+        type: 'p',
+        text: `None of that 20% shows up in a demo video. All of it is the reason the system is still predictable under real load.`,
       },
       { type: 'h', text: "Best practices if you're adding AI to your own product" },
       {
@@ -236,12 +276,17 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `If you're deciding how to structure your own AI feature's cost controls, this is the same reasoning I used for [StackRadar](/blog/stackradar-hackathon-to-production)'s rate-limited API endpoints — a different technology stack, the same underlying principle: limits belong on the server, not in the UI.`,
+        text: `If you're deciding how to build your own LLM budget cap, this is the same reasoning I used for [StackRadar](/blog/stackradar-hackathon-to-production)'s rate-limited API endpoints — a different technology stack, the same underlying principle: limits belong on the server, not in the UI.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Adding AI to a product and want limits designed in from the start? [Contact me](/contact), or see the live system on the [Projects page](/projects#tickethandler).`,
       },
     ],
     faq: [
       {
-        q: 'How do you rate-limit AI API calls in a backend?',
+        q: 'How do you do AI API rate limiting in a backend?',
         a: 'Enforce the cap server-side with a counter tied to a fixed time window (per minute, per day), checked before the request to the AI provider goes out. If the counter is at its limit, reject the request immediately rather than queueing it indefinitely.',
       },
       {
@@ -260,26 +305,36 @@ export const blogPosts = [
   },
   {
     slug: 'stackradar-hackathon-to-production',
-    seoTitle: 'Rebuilding StackRadar: Hackathon Demo to Production App',
+    seoTitle: 'Hackathon to Production: Rebuilding StackRadar | haseebio',
     metaDescription:
-      'StackRadar began as a hackathon entry. The dataset stayed the same; the architecture, security and reliability around it changed. Here is the checklist.',
+      'Hackathon to production: how I rebuilt StackRadar with a FastAPI backend, a Next.js frontend, rate limiting and validation. The full checklist.',
     title: 'Rebuilding StackRadar: From Hackathon Demo to Production App',
     excerpt:
       "StackRadar started as a Generative AI Hackathon entry. The dataset didn't change when I rebuilt it \u2014 the architecture, security, and reliability around it did. Here's the actual checklist.",
     date: '2026-06-20',
+    updated: '2026-11-11',
     readTime: '6 min read',
     tags: ['StackRadar', 'Architecture', 'Python'],
-    primaryKeyword: 'turning a hackathon project into production',
+    primaryKeyword: 'hackathon to production',
     secondaryKeywords: [
-      'FastAPI Next.js production deployment',
+      'prototype to production',
+      'production readiness checklist',
       'securing a FastAPI backend',
-      'hackathon to production checklist',
-      'scikit-learn forecasting deployment',
+      'FastAPI and Next.js deployment',
+      'scikit-learn forecasting',
     ],
     body: [
       {
         type: 'p',
-        text: `Short answer: the core idea and dataset didn't change. The architecture, security, and reliability around it did. [StackRadar](/projects#stackradar) started as a single script built for a Generative AI Hackathon aligned with SDG 8. Turning it into something meant to stay live meant splitting it into a proper backend and frontend, adding real rate limiting and input validation, and building a forecasting layer the original demo never had.`,
+        text: `Short answer: going from hackathon to production didn't change the core idea or the dataset. The architecture, security, and reliability around it did.`,
+      },
+      {
+        type: 'p',
+        text: `[StackRadar](/projects#stackradar) started as a single script built for a Generative AI Hackathon aligned with SDG 8. Turning it into something meant to stay live meant splitting it into a proper backend and frontend, adding real rate limiting and input validation, and building a forecasting layer the original demo never had.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll have the production readiness checklist I used, so you can apply it to your own prototype.`,
       },
       { type: 'h', text: 'What a hackathon project gets right, and what it skips' },
       {
@@ -289,19 +344,31 @@ export const blogPosts = [
       { type: 'h', text: 'Splitting one script into a real system' },
       {
         type: 'p',
-        text: `The core dataset — the [2024 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2024/), 65,437 respondents across 180 countries — stayed exactly the same. What changed was everything around it: a split deployment with a [FastAPI](https://fastapi.tiangolo.com/) backend on Render and a [Next.js 14](https://nextjs.org/docs) frontend on Vercel, talking over a REST API instead of living in one monolithic hackathon script.`,
+        text: `The core dataset — the [2024 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2024/), 65,437 respondents across 180 countries — stayed exactly the same. What changed was everything around it: a split FastAPI and Next.js deployment, with the [FastAPI](https://fastapi.tiangolo.com/) backend on Render and the [Next.js 14](https://nextjs.org/docs) frontend on Vercel, talking over a REST API instead of living in one monolithic hackathon script.`,
       },
       { type: 'h3', text: 'Why split deployment instead of one app' },
       {
         type: 'p',
-        text: `A single script is easy to run once. It's harder to scale, harder to secure, and harder to deploy on free hosting tiers, which usually expect one process doing one job. Splitting the data-processing backend from the interactive frontend meant each half could be deployed, scaled, and redeployed independently — and each free tier (Render for the API, Vercel for the frontend) is doing the job it's actually designed for.`,
+        text: `A single script is easy to run once. It's harder to scale, harder to secure, and harder to deploy on free hosting tiers, which usually expect one process doing one job.`,
+      },
+      {
+        type: 'p',
+        text: `Splitting the data-processing backend from the interactive frontend meant each half could be deployed, scaled, and redeployed independently — and each free tier (Render for the API, Vercel for the frontend) is doing the job it's actually designed for.`,
       },
       { type: 'h', text: "Adding a forecasting layer the demo didn't need" },
       {
         type: 'p',
-        text: `A hackathon demo can just show current data and that's enough to impress judges in a five-minute pitch. A tool people might actually return to needs to say something about where things are headed. I added a forecasting model built with [scikit-learn](https://scikit-learn.org/stable/), trained on 24 months of Google Trends data, to predict 6-month technology demand trajectories — surfaced through 4 interactive Recharts visualizations on the frontend. That feature exists because "current data" stops being interesting the second time someone visits.`,
+        text: `A hackathon demo can just show current data and that's enough to impress judges in a five-minute pitch. A tool people might actually return to needs to say something about where things are headed.`,
+      },
+      {
+        type: 'p',
+        text: `I added a [scikit-learn](https://scikit-learn.org/stable/) forecasting model, trained on 24 months of Google Trends data, to predict 6-month technology demand trajectories — surfaced through 4 interactive Recharts visualizations on the frontend. That feature exists because "current data" stops being interesting the second time someone visits.`,
       },
       { type: 'h', text: "The security checklist a hackathon entry never needs" },
+      {
+        type: 'p',
+        text: `Securing a FastAPI backend came down to five rules:`,
+      },
       {
         type: 'list',
         items: [
@@ -322,7 +389,7 @@ export const blogPosts = [
           'Not separating development and production configuration, so a local `.env` value quietly ends up controlling production behavior',
         ],
       },
-      { type: 'h', text: 'Best practices for the hackathon-to-production jump' },
+      { type: 'h', text: 'Best practices for going from hackathon to production' },
       {
         type: 'list',
         items: [
@@ -335,6 +402,11 @@ export const blogPosts = [
       {
         type: 'p',
         text: `The same discipline applies outside of data pipelines. I used the same server-side-first thinking when I wrote about [rate-limiting AI calls in TicketHandler](/blog/hard-budget-cap-on-every-ai-call) \u2014 different stack, same underlying rule: nothing that matters for cost or security should live only on the client.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Have a prototype you want to take live? [Contact me](/contact), or see the finished app on the [Projects page](/projects#stackradar).`,
       },
     ],
     faq: [
