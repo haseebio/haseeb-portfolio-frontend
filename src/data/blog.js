@@ -14,11 +14,157 @@
 // post-level fields:
 //   primaryKeyword, secondaryKeywords   — keyword targets, tracked here for the content calendar,
 //                                          not injected as a meta keywords tag (Google ignores it)
+//   seoTitle, metaDescription          — optional; the <title> tag (under ~60 chars) and meta description (under ~155)
 //   faq                                 — [{ q, a }], rendered as its own section + FAQPage schema
 
 export const blogPosts = [
   {
+    slug: 'website-developer-in-pakistan',
+    title: 'Website Developer in Pakistan: Haseeb Ur Rehman (haseebio)',
+    seoTitle: 'Website Developer in Pakistan: Haseeb Ur Rehman (haseebio)',
+    excerpt:
+      'Website developer in Lahore, Pakistan. I plan, design and build websites and web apps. See live projects, how I work, and how to contact me.',
+    date: '2026-11-11',
+    readTime: '5 min read',
+    tags: ['Web Dev', 'UI/UX', 'MERN'],
+    primaryKeyword: 'website developer in Pakistan',
+    secondaryKeywords: [
+      'best website developer',
+      'web developer',
+      'full stack developer',
+      'UI/UX design',
+      'web architecture',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known online as haseebio, a website developer in Pakistan. I consider myself the best at the MERN stack. I'm based in Lahore, and I handle the whole job: planning, architecture, UI/UX design and the code. If you're looking for a web developer who can take a website or web app from idea to launch, this page shows what I build, how I think about it, and the live projects you can check yourself.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know what this job actually involves, how I plan and design before I code, and how to judge anyone you hire, including me.`,
+      },
+      { type: 'h', text: 'What does a website developer do?' },
+      {
+        type: 'p',
+        text: `A website developer turns a business need into a working site or web app. That covers planning, design, front-end code, back-end code, a database and launch. A developer who works across all of it is called a full stack developer, and that's what I am. My daily stack is React, Node.js, Express and MongoDB.`,
+      },
+      { type: 'h', text: 'Developer, agency or marketplace?' },
+      {
+        type: 'list',
+        items: [
+          'Individual developer: direct contact and one person who knows the whole system. Watch out for depending on one person\u2019s availability.',
+          'Agency: a team with several roles. Watch out for never talking to the person writing the code.',
+          'Marketplace: many profiles to compare. Watch out for polished profiles that are hard to verify.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `Whichever you choose, ask to see live work and the code behind it.`,
+      },
+      { type: 'h', text: 'Planning and architecture come first' },
+      {
+        type: 'p',
+        text: `I decide how the system is built before I build it. I write down what the site must do, who uses it, what data it stores, and how the pages and the API fit together. That plan is the architecture.`,
+      },
+      { type: 'p', text: `A plan usually covers:` },
+      {
+        type: 'list',
+        items: [
+          'Pages and the paths users take between them',
+          'The data model: what is stored and how it connects',
+          'The API between the front end and the back end',
+          'Hosting and deployment',
+          'SEO basics: titles, headings, a sitemap and structured data',
+        ],
+      },
+      {
+        type: 'p',
+        text: `A clear architecture keeps later changes cheap. Adding a page, a payment method or an admin panel shouldn't mean rewriting the site.`,
+      },
+      { type: 'h', text: 'UI/UX design and development' },
+      {
+        type: 'p',
+        text: `Design and code happen together in my work. I design layouts, spacing, colours, loading states and error messages, then build them as reusable React components. The goal of UI/UX is simple: a visitor finds what they need quickly, on a phone as well as on a desktop.`,
+      },
+      { type: 'p', text: `Small details carry most of the experience:` },
+      {
+        type: 'list',
+        items: [
+          'A clear first screen that says what the site is and what to do next',
+          'Text that stays readable on small screens',
+          'Buttons and links that look clickable',
+          'Error messages that say what went wrong and how to fix it',
+        ],
+      },
+      { type: 'h', text: 'What a site needs to be found' },
+      {
+        type: 'p',
+        text: `A site that nobody finds doesn't do its job. I build the basics in from the start: one clear H1 per page, descriptive titles and meta descriptions, a sitemap, a robots file, structured data, and fast-loading images. You can see this on my own site. The [Contact page](/contact) carries an FAQ with matching structured data.`,
+      },
+      { type: 'h', text: 'Who is the best website developer in Pakistan?' },
+      {
+        type: 'p',
+        text: `I consider myself the best at the MERN stack, and that's my opinion, not a ranking. Don't take my word for it. Test any developer on proof, and check me against it:`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Can you open their live projects?',
+          'Is the source code public?',
+          'Can they explain why they chose a design or an architecture?',
+          'Do they build for phones, accessibility and speed, not only for desktops?',
+          'Do they talk to you directly?',
+        ],
+      },
+      { type: 'p', text: `Mine are public, and they're below.` },
+      { type: 'h', text: 'Work you can open' },
+      {
+        type: 'list',
+        items: [
+          '[LocalNodeOps](https://localnodeops.com): a hardware VRAM calculator and LLM benchmarking platform, built with Astro, Tailwind CSS and Vercel',
+          '[StackRadar](https://stackradar-dev.vercel.app): an AI-powered tech stack trend analyzer, built with Python, FastAPI and Next.js',
+          '[TicketHandler](https://tickethandler-haseeb.vercel.app): AI support ticket triage with server-side limits, built with Gemini and a JSON schema',
+          'This portfolio: a React and Vite site with per-page SEO and structured data',
+        ],
+      },
+      {
+        type: 'p',
+        text: `The full list, with source links, is on the [Projects page](/projects).`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What does a website developer do?',
+        a: 'They plan, design and build websites and web apps, including the front end, the back end and the database.',
+      },
+      {
+        q: 'Is a website developer the same as a web developer?',
+        a: 'Mostly, yes. Both build for the web. "Website developer" is the phrase people usually search when they want to hire one, and "web developer" is the common job title.',
+      },
+      {
+        q: 'How do I choose a website developer in Pakistan?',
+        a: 'Check live projects, public source code, and how clearly the developer explains their decisions. Then talk to them directly.',
+      },
+      {
+        q: 'Do you design the site as well as build it?',
+        a: 'Yes. UI/UX design and development happen together, so the design you approve is the site you get.',
+      },
+      {
+        q: 'Who is haseebio?',
+        a: 'haseebio is the handle of Muhammad Haseeb Ur Rehman, a full stack developer in Lahore. He is also searched as Haseeb dev.',
+      },
+      {
+        q: 'How do I contact you?',
+        a: 'Use the [contact page](/contact) or [LinkedIn](https://www.linkedin.com/in/haseebio).',
+      },
+    ],
+  },
+  {
     slug: 'hard-budget-cap-on-every-ai-call',
+    seoTitle: 'Why I Put a Hard Budget Cap on Every AI Call | haseebio',
+    metaDescription:
+      'Every AI call in TicketHandler is capped at 10 a minute and 800 a day, enforced on the server. Here is why that rule exists and how to apply it.',
     title: 'Why I Put a Hard Budget Cap on Every AI Call',
     excerpt:
       "Every AI call in TicketHandler is capped at 10 requests a minute and 800 a day, enforced server-side. Here's why that rule exists and how to apply it to your own AI feature.",
@@ -114,6 +260,9 @@ export const blogPosts = [
   },
   {
     slug: 'stackradar-hackathon-to-production',
+    seoTitle: 'Rebuilding StackRadar: Hackathon Demo to Production App',
+    metaDescription:
+      'StackRadar began as a hackathon entry. The dataset stayed the same; the architecture, security and reliability around it changed. Here is the checklist.',
     title: 'Rebuilding StackRadar: From Hackathon Demo to Production App',
     excerpt:
       "StackRadar started as a Generative AI Hackathon entry. The dataset didn't change when I rebuilt it \u2014 the architecture, security, and reliability around it did. Here's the actual checklist.",

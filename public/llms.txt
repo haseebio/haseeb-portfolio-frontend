@@ -7,4 +7,12 @@ Full-Stack Developer based in Lahore, Pakistan, building with React, Next.js, No
 - [About](https://haseebio-portfolio.netlify.app/about)
 - [Projects](https://haseebio-portfolio.netlify.app/projects)
 - [Skills](https://haseebio-portfolio.netlify.app/skills)
+- [Blog](https://haseebio-portfolio.netlify.app/blog)
 - [Contact](https://haseebio-portfolio.netlify.app/contact)
+
+## Guides
+- [Website Developer in Pakistan](https://haseebio-portfolio.netlify.app/blog/website-developer-in-pakistan)
+
+## Case studies
+- [Why I Put a Hard Budget Cap on Every AI Call](https://haseebio-portfolio.netlify.app/blog/hard-budget-cap-on-every-ai-call)
+- [Rebuilding StackRadar: From Hackathon Demo to Production App](https://haseebio-portfolio.netlify.app/blog/stackradar-hackathon-to-production)

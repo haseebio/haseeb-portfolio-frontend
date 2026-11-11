@@ -17,8 +17,8 @@ export default function BlogPost() {
   const [shared, setShared] = useState(false);
 
   useSEO(
-    post ? `${post.title} — ${profile.name}` : `Not found — ${profile.name}`,
-    post ? post.excerpt : profile.bio
+    post ? post.seoTitle || `${post.title} — ${profile.name}` : `Not found — ${profile.name}`,
+    post ? post.metaDescription || post.excerpt : profile.bio
   );
 
   useJsonLd(
@@ -29,8 +29,9 @@ export default function BlogPost() {
             {
               '@type': 'BlogPosting',
               headline: post.title,
-              description: post.excerpt,
+              description: post.metaDescription || post.excerpt,
               datePublished: post.date,
+              dateModified: post.updated || post.date,
               keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
               url: `${profile.siteUrl}/blog/${post.slug}`,
               mainEntityOfPage: `${profile.siteUrl}/blog/${post.slug}`,
