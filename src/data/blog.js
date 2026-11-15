@@ -20,6 +20,171 @@
 
 export const blogPosts = [
   {
+    slug: 'ai-engineer-in-pakistan',
+    title: 'AI Engineer in Pakistan: AI Agents and Automation',
+    seoTitle: 'AI Engineer in Pakistan: AI Agents and Automation | haseebio',
+    excerpt:
+      'AI engineer in Pakistan. I build and maintain AI agents and automation with cost limits and fallbacks. See live projects and how to contact me.',
+    date: '2026-11-15',
+    readTime: '5 min read',
+    tags: ['AI Agents', 'AI Engineering', 'Automation'],
+    primaryKeyword: 'AI engineer in Pakistan',
+    secondaryKeywords: [
+      'AI agents',
+      'AI agent development',
+      'AI automation',
+      'n8n automation',
+      'Gemini and OpenAI integration',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known online as haseebio, an AI engineer in Pakistan, based in Lahore. I consider myself the best at building AI features with hard cost limits.`,
+      },
+      {
+        type: 'p',
+        text: `I create, design and maintain AI agents and AI automation that do one defined job inside a real product. This page explains what that work involves, how I keep AI features safe and affordable to run, and the live projects where you can see it.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know what the job involves, how I build and maintain AI agents, and what to check before you hire anyone for it.`,
+      },
+      { type: 'h', text: 'What does an AI engineer do?' },
+      {
+        type: 'p',
+        text: `An AI engineer builds software that uses AI models to do useful work, then keeps it working. Calling a model is the small part.`,
+      },
+      {
+        type: 'p',
+        text: `The real work is designing the input and the output, limiting cost, handling failure, and maintaining the system after launch. My Gemini and OpenAI integration work sits behind Python and FastAPI, inside a full stack web app.`,
+      },
+      { type: 'h', text: 'What is an AI agent?' },
+      {
+        type: 'p',
+        text: `An AI agent is software that reads an input, decides using a model, and takes an action. [TicketHandler](https://tickethandler-haseeb.vercel.app) is my example.`,
+      },
+      {
+        type: 'p',
+        text: `It reads a support ticket, then sets a category, a priority and a summary. Every call returns one fixed JSON schema, so the output is predictable and the code that uses it stays simple.`,
+      },
+      { type: 'h', text: 'Agent, chatbot or automation?' },
+      {
+        type: 'list',
+        items: [
+          'Chatbot: answers questions in a conversation. Best for support and FAQs.',
+          'Automation: runs fixed steps when a trigger fires. Best for repeated, predictable tasks.',
+          'AI agent: reads input, decides, then acts. Best for work that needs judgment inside a process.',
+        ],
+      },
+      { type: 'p', text: `Many real systems use all three together.` },
+      { type: 'h', text: 'How I create and design AI agents' },
+      {
+        type: 'list',
+        items: [
+          'One job per agent. A narrow job is easier to test and cheaper to run.',
+          'A fixed output shape. The model must answer in a schema, not free text.',
+          'A fallback. When the AI can\u2019t do the job, a person can.',
+          'A cost limit from day one. The budget is part of the design, not a later fix.',
+        ],
+      },
+      { type: 'h', text: 'How I maintain AI systems' },
+      {
+        type: 'p',
+        text: `An AI feature has to fail safely. In TicketHandler, AI requests are capped at 10 per minute and 800 per day, enforced on the server. If the cap is reached, new tickets are still created and wait for manual triage.`,
+      },
+      {
+        type: 'p',
+        text: `If the model returns something that doesn't fit the schema, the request counts as failed and is logged, not retried forever. I wrote the reasoning in [Why I Put a Hard Budget Cap on Every AI Call](/blog/hard-budget-cap-on-every-ai-call).`,
+      },
+      { type: 'h', text: 'Where AI projects go wrong' },
+      {
+        type: 'list',
+        items: [
+          'Free-text output that the rest of the code has to guess at',
+          'No spending limit, so a spike in traffic becomes a surprise bill',
+          'No fallback, so one failure stops the whole workflow',
+          'No logs, so nobody knows why it failed',
+        ],
+      },
+      { type: 'p', text: `Each one is avoidable if it's designed for at the start.` },
+      { type: 'h', text: 'n8n automation and API integration' },
+      {
+        type: 'p',
+        text: `Automation connects tools through APIs, so a repeated task runs without someone doing it by hand. I build n8n automation and direct API integrations.`,
+      },
+      {
+        type: 'p',
+        text: `The same rules apply as for agents: limits, logs and a clear failure path.`,
+      },
+      { type: 'h', text: 'Who is the best AI engineer in Pakistan?' },
+      {
+        type: 'p',
+        text: `I consider myself the best at building AI features with hard cost limits, and that's my opinion, not a ranking. Don't take my word for it. Test any AI engineer on proof, and check me against it:`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Is there a live product that uses AI, not only a demo?',
+          'Is there a cost limit on every AI call?',
+          'What happens when the model fails or returns bad output?',
+          'Is the output validated against a schema?',
+          'Can they explain the limits of what AI can do?',
+        ],
+      },
+      { type: 'p', text: `My answers are in the projects below.` },
+      { type: 'h', text: 'AI work you can open' },
+      {
+        type: 'list',
+        items: [
+          '[TicketHandler](https://tickethandler-haseeb.vercel.app): AI support ticket triage with server-side budget caps, built with Gemini and a JSON schema',
+          '[StackRadar](https://stackradar-dev.vercel.app): an AI-powered tech stack trend analyzer, built with Python, FastAPI and Next.js',
+          '[LocalNodeOps](https://localnodeops.com): LLM benchmarking and a hardware VRAM calculator, built with Astro and the Hugging Face API',
+        ],
+      },
+      { type: 'h', text: 'What I need from you to build an agent' },
+      {
+        type: 'list',
+        items: [
+          'The job the agent should do, in one sentence',
+          'The input it will receive and the action it should take',
+          'What it must never do or touch',
+          'Who handles the cases it can\u2019t',
+        ],
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Need AI agent development with limits from day one? Tell me the job in one sentence through the [Contact page](/contact), or look at the live systems on the [Projects page](/projects).`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What does an AI engineer do?',
+        a: 'An AI engineer designs, builds and maintains software that uses AI models, including the limits, the failure handling and the cost control around them.',
+      },
+      {
+        q: 'Can you build AI agents for my business?',
+        a: "Yes. Tell me the job the agent should do and what it can touch. I'll scope it from there.",
+      },
+      {
+        q: 'How do you keep AI costs under control?',
+        a: 'With hard limits on requests, enforced on the server, and with structured output that keeps responses short.',
+      },
+      {
+        q: 'Do you maintain AI systems after launch?',
+        a: 'Yes. Logging, limits and failure handling are part of the build, so problems show up early.',
+      },
+      {
+        q: 'Where can I see this implemented?',
+        a: 'TicketHandler is live at [tickethandler-haseeb.vercel.app](https://tickethandler-haseeb.vercel.app), and the reasoning behind its limits is in [this write-up](/blog/hard-budget-cap-on-every-ai-call).',
+      },
+    ],
+  },
+  {
     slug: 'website-developer-in-pakistan',
     title: 'Website Developer in Pakistan: Haseeb Ur Rehman (haseebio)',
     seoTitle: 'Website Developer in Pakistan: Haseeb Ur Rehman (haseebio)',
@@ -137,6 +302,10 @@ export const blogPosts = [
       {
         type: 'p',
         text: `Have a website or web app in mind? Send me a short description through the [Contact page](/contact). You can also check my live work on the [Projects page](/projects) first.`,
+      },
+      {
+        type: 'p',
+        text: `Next in this series: [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on how I build and maintain AI agents and automation.`,
       },
     ],
     faq: [
