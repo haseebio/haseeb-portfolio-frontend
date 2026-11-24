@@ -15,10 +15,170 @@
 //   primaryKeyword, secondaryKeywords   — keyword targets, tracked here for the content calendar,
 //                                          not injected as a meta keywords tag (Google ignores it)
 //   seoTitle, metaDescription          — optional; the <title> tag (under ~60 chars) and meta description (under ~155)
-//   updated                            — optional; ISO date, used as dateModified in the schema
 //   faq                                 — [{ q, a }], rendered as its own section + FAQPage schema
 
 export const blogPosts = [
+  {
+    slug: 'hire-a-web-developer-in-pakistan',
+    title: 'Hire a Web Developer in Pakistan: Services and How to Contact Me',
+    seoTitle: 'Hire a Web Developer in Pakistan: Services and Contact',
+    excerpt:
+      'Hire a web developer in Pakistan: web, software, automation and AI agent development. See what to send, how I work and how to contact me.',
+    date: '2026-11-24',
+    readTime: '4 min read',
+    tags: ['Services', 'Hiring', 'Contact'],
+    primaryKeyword: 'hire a web developer in Pakistan',
+    secondaryKeywords: [
+      'web development services',
+      'software development',
+      'automation development',
+      'AI agent development',
+      'website developer',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: `If you want to hire a web developer in Pakistan, here is what I offer and how to reach me. I'm Muhammad Haseeb Ur Rehman, known as haseebio, a full stack developer in Lahore. I consider myself the best at the MERN stack.`,
+      },
+      {
+        type: 'p',
+        text: `I provide web development, software development, automation development and AI agent development, and I work remotely. Below you'll find my web development services, what to send in your first message, and my contact details.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know which service fits your project and exactly how to start.`,
+      },
+      { type: 'h', text: 'Services at a glance' },
+      {
+        type: 'list',
+        items: [
+          'Web development: a responsive website or web app, designed and built. A good fit if you need a business site, portfolio or web product.',
+          'Software development: a custom system such as an API, dashboard, admin panel or e-commerce flow. A good fit if your process doesn’t fit an off-the-shelf tool.',
+          'Automation development: workflows that connect your apps and remove manual steps. A good fit if your team repeats the same task daily.',
+          'AI agent development: an agent with one defined job, cost limits and a fallback. A good fit if you want AI inside a product or workflow.',
+        ],
+      },
+      { type: 'h', text: 'Which service do you need?' },
+      {
+        type: 'list',
+        items: [
+          'No site, or an outdated one: web development.',
+          'Logins, dashboards, payments or an admin panel: software development.',
+          'You copy data between tools by hand: automation development.',
+          'You want AI to read, sort or decide something inside your product: AI agent development.',
+          'You’re not sure: write to me, and we’ll work it out in the first reply.',
+        ],
+      },
+      { type: 'h', text: 'Web development' },
+      {
+        type: 'p',
+        text: `I plan, design and build websites and web apps with React, Next.js, Node.js and MongoDB. UI/UX is part of it: layouts, mobile behaviour and loading states are designed with the code.`,
+      },
+      {
+        type: 'p',
+        text: `See how I think about this in [Website Developer in Pakistan](/blog/website-developer-in-pakistan).`,
+      },
+      { type: 'h', text: 'Software development' },
+      {
+        type: 'p',
+        text: `For systems that go beyond a website, I build the API, the database and the interface together: admin panels, dashboards and e-commerce flows. Tools I use include Express, MongoDB, PostgreSQL, Redis and Stripe.`,
+      },
+      { type: 'h', text: 'Automation development' },
+      {
+        type: 'p',
+        text: `I connect tools through APIs, webhooks and n8n so repeated work runs by itself. Each automation has limits and logging, so a failure is visible.`,
+      },
+      { type: 'h', text: 'AI agent development' },
+      {
+        type: 'p',
+        text: `I build agents that read an input, decide with a model such as Gemini or OpenAI, and take one defined action. Cost limits and a human fallback come with every agent.`,
+      },
+      {
+        type: 'p',
+        text: `More in [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan).`,
+      },
+      { type: 'h', text: 'What to include in your first message' },
+      {
+        type: 'list',
+        items: [
+          'What you want built, in two or three sentences',
+          'Who will use it',
+          'Links to any existing site, design or reference you like',
+          'Any deadline that matters',
+          'A budget range, if you have one',
+          'How to reach you',
+        ],
+      },
+      {
+        type: 'p',
+        text: `You don't need a technical brief. If something is unclear, I'll ask.`,
+      },
+      {
+        type: 'p',
+        text: `A short message is enough. Here is an illustrative example, not a real client: "I run a small shop and need a website where customers can browse products and place orders. I have a logo and a few photos. I'd like it live before the new season."`,
+      },
+      { type: 'h', text: 'What happens after you contact me' },
+      {
+        type: 'p',
+        text: `I reply with questions. Then I send a scoped plan that says what will be built and in what order.`,
+      },
+      {
+        type: 'p',
+        text: `I give an estimate after that discovery step, because a price without a scope isn't reliable.`,
+      },
+      { type: 'h', text: 'Working remotely' },
+      {
+        type: 'p',
+        text: `Remote work is my default. I'm in Lahore, on Pakistan Standard Time, which is UTC+5. We agree on a channel and a response rhythm at the start, and decisions are written down so nothing depends on a call.`,
+      },
+      { type: 'h', text: 'How to contact me' },
+      {
+        type: 'list',
+        items: [
+          '[Contact page](/contact)',
+          'Email: haseebur341@gmail.com',
+          '[LinkedIn](https://www.linkedin.com/in/haseebio)',
+          '[GitHub](https://github.com/haseebio)',
+        ],
+      },
+      { type: 'h', text: 'Check before you hire' },
+      {
+        type: 'p',
+        text: `You can verify my work before you write to me: the [Projects page](/projects) links every live project, and the source is on GitHub.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Ready to start? Send your first message through the [Contact page](/contact) or by email, and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan) and [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan).`,
+      },
+    ],
+    faq: [
+      {
+        q: 'How do I hire a web developer in Pakistan?',
+        a: 'Send a short description of the project through the [contact page](/contact) or by email. I reply with questions, then a scoped plan.',
+      },
+      {
+        q: 'What services do you offer?',
+        a: 'Web development, software development, automation development and AI agent development.',
+      },
+      {
+        q: 'Do you work with clients outside Pakistan?',
+        a: 'Yes. Remote work is the default.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'It depends on scope: pages, features and integrations. I give an estimate after discovery, not a generic price.',
+      },
+      {
+        q: 'Do you build websites and AI automation?',
+        a: 'Yes, both. They often share the same system, so one developer can handle the whole thing.',
+      },
+    ],
+  },
   {
     slug: 'ai-engineer-in-pakistan',
     title: 'AI Engineer in Pakistan: AI Agents and Automation',
@@ -83,7 +243,7 @@ export const blogPosts = [
         items: [
           'One job per agent. A narrow job is easier to test and cheaper to run.',
           'A fixed output shape. The model must answer in a schema, not free text.',
-          'A fallback. When the AI can\u2019t do the job, a person can.',
+          'A fallback. When the AI can’t do the job, a person can.',
           'A cost limit from day one. The budget is part of the design, not a later fix.',
         ],
       },
@@ -148,7 +308,7 @@ export const blogPosts = [
           'The job the agent should do, in one sentence',
           'The input it will receive and the action it should take',
           'What it must never do or touch',
-          'Who handles the cases it can\u2019t',
+          'Who handles the cases it can’t',
         ],
       },
       { type: 'h', text: 'Next step' },
@@ -158,7 +318,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps.`,
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
       },
     ],
     faq: [
@@ -219,7 +379,7 @@ export const blogPosts = [
       {
         type: 'list',
         items: [
-          'Individual developer: direct contact and one person who knows the whole system. Watch out for depending on one person\u2019s availability.',
+          'Individual developer: direct contact and one person who knows the whole system. Watch out for depending on one person’s availability.',
           'Agency: a team with several roles. Watch out for never talking to the person writing the code.',
           'Marketplace: many profiles to compare. Watch out for polished profiles that are hard to verify.',
         ],
@@ -438,7 +598,7 @@ export const blogPosts = [
         items: [
           'Define the output schema before you write the prompt, not after — design the contract first',
           'Put every limit on the server, checked before the provider call goes out',
-          "Make the \u201cover budget\u201d state a designed UI state, not something that surfaces as an unhandled error",
+          "Make the “over budget” state a designed UI state, not something that surfaces as an unhandled error",
           "Write a test for the limit path itself — it's the one path that only runs when something's already gone wrong",
           'Log every rejected request. That log is the only honest picture of real demand versus what you allowed through',
         ],
@@ -543,16 +703,16 @@ export const blogPosts = [
         items: [
           'CORS locked to the frontend URL only, not left open to any origin',
           'Rate limiting on every endpoint, not just the ones that seemed obviously expensive',
-          'Input validation on every request \u2014 max length enforced, HTML stripped, technology names checked against a whitelist',
-          'Swagger UI disabled in production, so the full API surface isn\u2019t browsable by anyone who finds the URL',
-          'No stack traces leaking into error responses \u2014 a failed request tells the client it failed, not why, internally, it failed',
+          'Input validation on every request — max length enforced, HTML stripped, technology names checked against a whitelist',
+          'Swagger UI disabled in production, so the full API surface isn’t browsable by anyone who finds the URL',
+          'No stack traces leaking into error responses — a failed request tells the client it failed, not why, internally, it failed',
         ],
       },
       { type: 'h', text: 'Common mistakes when moving a prototype to production' },
       {
         type: 'list',
         items: [
-          "Assuming demo-day traffic represents real usage \u2014 five judges clicking once is nothing like real load",
+          "Assuming demo-day traffic represents real usage — five judges clicking once is nothing like real load",
           'Leaving debug endpoints or interactive API docs open in production, because closing them "can happen later"',
           'Skipping input validation because it worked fine in testing with well-behaved input',
           'Not separating development and production configuration, so a local `.env` value quietly ends up controlling production behavior',
@@ -563,14 +723,14 @@ export const blogPosts = [
         type: 'list',
         items: [
           'Treat the rebuild as its own project, not a patch on top of the hackathon code',
-          'Add automated deployment (CI/CD) before adding new features \u2014 it catches mistakes before they reach users',
+          'Add automated deployment (CI/CD) before adding new features — it catches mistakes before they reach users',
           'Lock down anything that was deliberately left open for judges to inspect',
           'Write down what changed and why. A case study like this one is basically documentation for the next time you do this',
         ],
       },
       {
         type: 'p',
-        text: `The same discipline applies outside of data pipelines. I used the same server-side-first thinking when I wrote about [rate-limiting AI calls in TicketHandler](/blog/hard-budget-cap-on-every-ai-call) \u2014 different stack, same underlying rule: nothing that matters for cost or security should live only on the client.`,
+        text: `The same discipline applies outside of data pipelines. I used the same server-side-first thinking when I wrote about [rate-limiting AI calls in TicketHandler](/blog/hard-budget-cap-on-every-ai-call) — different stack, same underlying rule: nothing that matters for cost or security should live only on the client.`,
       },
       { type: 'h', text: 'Next step' },
       {
