@@ -23,6 +23,13 @@
   </url>
 
   <url>
+    <loc>https://haseebio-portfolio.netlify.app/products</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://haseebio-portfolio.netlify.app/skills</loc>
     <lastmod>2026-08-26</lastmod>
     <changefreq>monthly</changefreq>

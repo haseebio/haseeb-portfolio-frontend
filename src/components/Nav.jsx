@@ -22,6 +22,11 @@ export default function Nav({ theme, toggleTheme }) {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/products" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Products
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/skills" className={({ isActive }) => (isActive ? 'active' : '')}>
               Skills
             </NavLink>

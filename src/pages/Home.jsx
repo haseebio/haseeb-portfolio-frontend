@@ -8,8 +8,10 @@ import ProjectShowcase from '../components/ProjectShowcase';
 import Typewriter from '../components/Typewriter';
 import TypewriterHeadline from '../components/TypewriterHeadline';
 import { heroCopy, principles, featuredProjects, profile, pageMeta } from '../data/portfolio';
+import { products } from '../data/products';
 import { useSEO } from '../hooks/useSEO';
 import './Home.css';
+import './Products.css';
 
 export default function Home() {
   const featured = featuredProjects[0];
@@ -106,6 +108,38 @@ export default function Home() {
           <Link to="/projects" className="btn btn-ghost" style={{ marginTop: 8 }}>
             See everything →
           </Link>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <div className="section-head">
+            <div className="eyebrow">Built and run by me</div>
+            <h2>My Products</h2>
+            <p className="products-intro">
+              Products I built and run myself. They are not client work and not demos.
+            </p>
+          </div>
+          <div className="products-grid">
+            {products.map((p) => (
+              <article key={p.id} className="product-card hover-lift">
+                <h3>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="link-sweep">
+                    {p.name}
+                  </a>
+                </h3>
+                <p className="product-card-tagline">{p.tagline}</p>
+                <p className="product-card-line">{p.cardLine}</p>
+                <p className="product-status">
+                  <span className={`product-dot${p.live ? ' is-live' : ''}`} />
+                  {p.live ? 'Live' : p.status}
+                </p>
+                <Link to={`/products#${p.id}`} className="product-card-link">
+                  See how it works →
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -34,6 +34,7 @@ export default function Footer() {
         <nav className="footer-links" aria-label="Navigate">
           <Link to="/about" className="link-sweep">About</Link>
           <Link to="/projects" className="link-sweep">Work</Link>
+          <Link to="/products" className="link-sweep">Products</Link>
           <Link to="/skills" className="link-sweep">Skills</Link>
           <Link to="/blog" className="link-sweep">Blog</Link>
           <Link to="/contact" className="link-sweep">Contact</Link>
