@@ -19,12 +19,168 @@
 
 export const blogPosts = [
   {
+    slug: 'web-development-process',
+    title: 'Web Development Process: How I Work With Clients Step by Step',
+    seoTitle: 'Web Development Process: How I Work With Clients',
+    excerpt:
+      'My web development process in six steps: discovery, planning, design, build, quality checks and launch. See the standards I follow.',
+    date: '2026-11-27',
+    readTime: '4 min read',
+    tags: ['Process', 'Clients', 'Standards'],
+    primaryKeyword: 'web development process',
+    secondaryKeywords: [
+      'website development process',
+      'how a web developer works with clients',
+      'web standards',
+      'accessibility',
+      'planning',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: `My web development process has six steps: discovery, planning, design, build, quality checks and launch. You talk to me directly at every step, you see working builds along the way, and nothing ships until it meets web standards.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known as haseebio, a web developer in Pakistan. This page walks through each step of my website development process.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know how a web developer works with clients when I'm the one building, how I handle complex projects, and which standards I don't break.`,
+      },
+      { type: 'h', text: 'What clients get' },
+      {
+        type: 'list',
+        items: [
+          'Direct contact: you talk to the person writing the code, not an account manager.',
+          'A written plan: what will be built and in what order.',
+          'Working builds on a real link, so you see progress and not only promises.',
+          'Clear decisions with reasons, written down.',
+          'A proper handover: the working product, plus what you need to run it.',
+        ],
+      },
+      { type: 'h', text: 'The six steps' },
+      { type: 'h3', text: '1. Discovery' },
+      {
+        type: 'p',
+        text: `We agree the goal, the users and the constraints, and I write the answers down. From you, I need the goal, your audience and any examples you like.`,
+      },
+      { type: 'h3', text: '2. Planning and architecture' },
+      {
+        type: 'p',
+        text: `Planning comes before code. I decide the pages, the data model, the API and the hosting. From you, I need a review of the plan, because a wrong assumption is cheapest to fix here.`,
+      },
+      { type: 'h3', text: '3. Design' },
+      {
+        type: 'p',
+        text: `I design the flows and layouts first, with mobile in mind. From you, I need feedback before the heavy build starts, when changes cost the least.`,
+      },
+      { type: 'h3', text: '4. Build' },
+      {
+        type: 'p',
+        text: `I build in small slices that can be reviewed and tested. From you, I need a look at the working builds as they appear.`,
+      },
+      { type: 'h3', text: '5. Quality checks' },
+      {
+        type: 'p',
+        text: `Accessibility, performance, security and SEO are checked against the standards below before launch. From you, I need the final content and your approvals.`,
+      },
+      { type: 'h3', text: '6. Launch and handover' },
+      {
+        type: 'p',
+        text: `I deploy, check the live site and hand it over. From you, I need your sign-off.`,
+      },
+      { type: 'h', text: 'How I handle complex projects' },
+      {
+        type: 'p',
+        text: `I split the work into parts that can be tested on their own, and I start with the riskiest part. Decisions are written down, so nothing depends on memory.`,
+      },
+      {
+        type: 'p',
+        text: `In TicketHandler, the AI cost limits are a design rule, not an afterthought. I explain why in [Why I Put a Hard Budget Cap on Every AI Call](/blog/hard-budget-cap-on-every-ai-call).`,
+      },
+      { type: 'h', text: 'Standards I don’t break' },
+      {
+        type: 'list',
+        items: [
+          'Semantic HTML, so the page makes sense to browsers, search engines and screen readers.',
+          'Accessibility to WCAG: keyboard use, readable contrast and readable text.',
+          'Security basics: secure authentication, validated input and HTTPS.',
+          'Performance: images sized and compressed, key pages checked against Core Web Vitals.',
+          'SEO basics: titles, headings, a sitemap and structured data.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `I applied the same standards to this site. Its hero image is compressed and has fixed dimensions, which helps the page load without layout shifts.`,
+      },
+      { type: 'h', text: 'What changes after launch' },
+      {
+        type: 'p',
+        text: `A site isn't finished on launch day. Before launch, we agree who updates what and how new requests are handled, so nobody is guessing later.`,
+      },
+      { type: 'h', text: 'Red flags when choosing a developer' },
+      {
+        type: 'list',
+        items: [
+          'No live projects or public code to look at',
+          'No written plan',
+          'A fixed price quoted without asking what you need',
+          'No explanation for technical choices',
+          'No way to see progress until the end',
+        ],
+      },
+      { type: 'p', text: `You can check my answers on the [Projects page](/projects).` },
+      { type: 'h', text: 'How long does it take?' },
+      {
+        type: 'p',
+        text: `It depends on scope: the pages, the features and the integrations. I give an estimate after discovery, together with the plan, because an estimate without a scope isn't reliable.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Want this web development process on your project? Send me a short description of your project through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What is your website development process?',
+        a: 'Six steps: discovery, planning, design, build, quality checks and launch. You talk to me directly and see working builds along the way.',
+      },
+      {
+        q: 'How do we communicate during a project?',
+        a: 'Directly with me. We agree a channel and a response rhythm at the start, and decisions are written down.',
+      },
+      {
+        q: 'What if requirements change?',
+        a: 'I write down what changes and what it affects, then we decide together how to handle it.',
+      },
+      {
+        q: 'Which standards do you follow?',
+        a: 'Semantic HTML, WCAG accessibility, security basics, Core Web Vitals for performance and SEO basics.',
+      },
+      {
+        q: 'Can you handle a complex project?',
+        a: 'Yes. I split it into parts that can be tested on their own and start with the riskiest part.',
+      },
+      {
+        q: 'How do I start?',
+        a: 'Send a short description through the [contact page](/contact) or message me on [LinkedIn](https://www.linkedin.com/in/haseebio).',
+      },
+    ],
+  },
+  {
     slug: 'hire-a-web-developer-in-pakistan',
     title: 'Hire a Web Developer in Pakistan: Services and How to Contact Me',
     seoTitle: 'Hire a Web Developer in Pakistan: Services and Contact',
     excerpt:
       'Hire a web developer in Pakistan: web, software, automation and AI agent development. See what to send, how I work and how to contact me.',
     date: '2026-11-24',
+    updated: '2026-11-27',
     readTime: '4 min read',
     tags: ['Services', 'Hiring', 'Contact'],
     primaryKeyword: 'hire a web developer in Pakistan',
@@ -126,6 +282,10 @@ export const blogPosts = [
         type: 'p',
         text: `I give an estimate after that discovery step, because a price without a scope isn't reliable.`,
       },
+      {
+        type: 'p',
+        text: `The whole process is in [Web Development Process](/blog/web-development-process).`,
+      },
       { type: 'h', text: 'Working remotely' },
       {
         type: 'p',
@@ -153,7 +313,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan) and [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan).`,
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan) and [Web Development Process](/blog/web-development-process), on how I work with clients.`,
       },
     ],
     faq: [
@@ -186,6 +346,7 @@ export const blogPosts = [
     excerpt:
       'AI engineer in Pakistan. I build and maintain AI agents and automation with cost limits and fallbacks. See live projects and how to contact me.',
     date: '2026-11-15',
+    updated: '2026-11-27',
     readTime: '5 min read',
     tags: ['AI Agents', 'AI Engineering', 'Automation'],
     primaryKeyword: 'AI engineer in Pakistan',
@@ -318,7 +479,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me, and [Web Development Process](/blog/web-development-process), on how I work with clients.`,
       },
     ],
     faq: [
@@ -351,6 +512,7 @@ export const blogPosts = [
     excerpt:
       'Website developer in Lahore, Pakistan. I plan, design and build websites and web apps. See live projects, how I work, and how to contact me.',
     date: '2026-11-11',
+    updated: '2026-11-27',
     readTime: '5 min read',
     tags: ['Web Dev', 'UI/UX', 'MERN'],
     primaryKeyword: 'website developer in Pakistan',
@@ -466,6 +628,10 @@ export const blogPosts = [
       {
         type: 'p',
         text: `Next in this series: [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on how I build and maintain AI agents and automation.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Web Development Process](/blog/web-development-process), on how I work with clients step by step.`,
       },
     ],
     faq: [
