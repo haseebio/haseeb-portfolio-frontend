@@ -3,7 +3,7 @@
 // from the live sites on Nov 27, 2026 (TrueHomeCalc hero and guide counts verified Nov 26, 2026).
 // Do not add a fact here that is not on the live site: no traffic, users, revenue or rankings.
 
-export const PROMO_INSTAGRAM_URL = '#'; // TODO: replace with the promo Instagram profile link
+export const PROMO_INSTAGRAM_URL = 'https://www.instagram.com/legit.softwares/';
 
 export const products = [
   {
@@ -11,6 +11,8 @@ export const products = [
     name: 'localnodeops.com',
     url: 'https://localnodeops.com',
     tagline: 'Know what your hardware can actually run.',
+    tags: ['Astro', 'Tailwind CSS', 'Vercel', 'Hugging Face API'],
+    preview: { stack: ['Astro', 'Tailwind CSS', 'Vercel', 'Hugging Face API'], status: 'Live', role: 'Personal project' },
     cardLine: 'A free VRAM calculator and GPU Matchmaker for local AI. No sign-up.',
     status: 'Live',
     live: true,
@@ -57,6 +59,8 @@ export const products = [
     name: 'truehomecalc.com',
     url: 'https://truehomecalc.com',
     tagline: 'Know your true home payment before you buy.',
+    tags: ['Calculators', 'Cloudflare Pages', 'Free'],
+    preview: { price: '$0', sign_up: 'none', hosting: 'Cloudflare Pages', status: 'Live' },
     cardLine: 'Free US homebuyer calculators. Every result shows its formula.',
     status: 'Live',
     live: true,
@@ -99,6 +103,8 @@ export const products = [
     name: 'MapLeadX',
     url: 'https://maps-lead-extractor.pages.dev',
     tagline: 'Google Maps lead extractor with filters',
+    tags: ['Chrome extension', 'Free'],
+    preview: { type: 'Chrome extension', price: '$0', browser: 'Chrome, Chromium-based', status: 'Coming soon to the Chrome Web Store' },
     cardLine: 'A free Chrome extension that filters Google Maps results and exports a clean CSV.',
     status: 'Coming soon to the Chrome Web Store',
     live: false,

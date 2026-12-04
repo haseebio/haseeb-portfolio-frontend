@@ -29,9 +29,11 @@ export default function Projects() {
         <div className="wrap">
           <div className="section-head">
             <div className="eyebrow">Highlighted</div>
-            <h2>The three I'd show first</h2>
+            <h2>The ones I'd show first</h2>
           </div>
-          {featuredProjects.map((project, i) => (
+          {featuredProjects
+            .filter((project) => project.id !== 'localnodeops')
+            .map((project, i) => (
             <ProjectShowcase
               key={project.id}
               project={project}

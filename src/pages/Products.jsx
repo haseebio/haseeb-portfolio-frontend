@@ -1,10 +1,12 @@
 // src/pages/Products.jsx
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { products, PROMO_INSTAGRAM_URL } from '../data/products';
 import { profile } from '../data/portfolio';
+import { InstagramIcon } from '../components/Icons';
 import { useSEO } from '../hooks/useSEO';
 import { useJsonLd } from '../hooks/useJsonLd';
+import ProductShowcase from '../components/ProductShowcase';
 import './Products.css';
 
 const TITLE = 'My Products — Muhammad Haseeb Ur Rehman';
@@ -12,6 +14,7 @@ const DESCRIPTION = 'The software I built and run: localnodeops.com, truehomecal
 
 export default function Products() {
   const { hash } = useLocation();
+  const [openId, setOpenId] = useState(() => (hash ? hash.slice(1) : null));
   useSEO(TITLE, DESCRIPTION);
 
   // One graph, one entry per product, same names and taglines as the live sites.
@@ -38,11 +41,12 @@ export default function Products() {
   }, []);
   useJsonLd(schema, 'ld-json-products');
 
-  // ScrollToTop runs first on navigation, so jump to the anchor afterwards.
+  // A link like /products#truehomecalc opens that card. ScrollToTop runs first, so scroll afterwards.
   useEffect(() => {
     if (!hash) return;
-    const el = document.getElementById(hash.slice(1));
-    if (el) el.scrollIntoView();
+    const id = hash.slice(1);
+    setOpenId(id);
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
   }, [hash]);
 
   return (
@@ -55,80 +59,33 @@ export default function Products() {
             These are my own products, built to solve real problems I ran into. localnodeops.com and
             truehomecalc.com are live. MapLeadX is coming soon.
           </p>
-          <p className="products-promo">
-            <a href={PROMO_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link-sweep">
-              My tools and sites, on Instagram →
+          <div className="showcase-links products-hero-cta">
+            <a
+              className="btn btn-primary"
+              href={PROMO_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon aria-hidden="true" />
+              View on Instagram
             </a>
-          </p>
+          </div>
         </div>
       </header>
 
-      {products.map((p) => (
-        <section key={p.id} id={p.id} className="product-block">
-          <div className="wrap product-block-inner">
-            <h2>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="link-sweep">
-                {p.name}
-              </a>
-            </h2>
-            <p className="product-tagline">{p.tagline}</p>
-
-            <h3>What it does</h3>
-            {p.what.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-
-            <h3>How it works</h3>
-            <ol>
-              {p.steps.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ol>
-
-            <h3>Benefits</h3>
-            <ul>
-              {p.benefits.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-
-            <h3>Its role in the market</h3>
-            {p.market.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-
-            <h3>Key numbers</h3>
-            <p>{p.numbersIntro}</p>
-            <ul>
-              {p.numbers.map((n) => (
-                <li key={n.text}>
-                  {n.text}
-                  {n.est && <span className="product-est"> Estimated — not yet benchmarked</span>}
-                </li>
-              ))}
-            </ul>
-
-            {p.notes.length > 0 && (
-              <>
-                <h3>Good to know</h3>
-                <ul>
-                  {p.notes.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-
-            <p className="product-status">
-              <span className={`product-dot${p.live ? ' is-live' : ''}`} />
-              Status: {p.status}
-            </p>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              {p.cta}
-            </a>
-          </div>
-        </section>
-      ))}
+      <section>
+        <div className="wrap">
+          {products.map((p, i) => (
+            <ProductShowcase
+              key={p.id}
+              product={p}
+              index={i}
+              isOpen={openId === p.id}
+              onToggle={() => setOpenId((cur) => (cur === p.id ? null : p.id))}
+            />
+          ))}
+        </div>
+      </section>
 
       <section className="closing-cta">
         <div className="wrap closing-cta-inner">
