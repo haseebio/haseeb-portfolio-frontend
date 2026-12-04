@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BuildPipeline from '../components/BuildPipeline';
-import CapabilityMap from '../components/CapabilityMap';
+import ServiceCard from '../components/ServiceCard';
 import ExpertSection from '../components/ExpertSection';
 import CoreCompetencies from '../components/CoreCompetencies';
 import ProjectShowcase from '../components/ProjectShowcase';
@@ -10,6 +10,7 @@ import Typewriter from '../components/Typewriter';
 import TypewriterHeadline from '../components/TypewriterHeadline';
 import { heroCopy, principles, featuredProjects, profile, pageMeta } from '../data/portfolio';
 import { products } from '../data/products';
+import { services } from '../data/services';
 import { useSEO } from '../hooks/useSEO';
 import './Home.css';
 import './Products.css';
@@ -68,10 +69,19 @@ export default function Home() {
       <section>
         <div className="wrap">
           <div className="section-head">
-            <div className="eyebrow">What I actually work with</div>
-            <h2>Not a logo wall. A capability map.</h2>
+            <div className="eyebrow">Services</div>
+            <h2>What I can build for you.</h2>
           </div>
-          <CapabilityMap />
+          <div className="services-grid">
+            {services.map((s, i) => (
+              <ServiceCard key={s.id} service={s} index={i} />
+            ))}
+          </div>
+          <p className="services-more">
+            <Link to="/services" className="product-card-link">
+              See all services →
+            </Link>
+          </p>
         </div>
       </section>
 

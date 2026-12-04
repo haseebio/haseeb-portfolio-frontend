@@ -2,48 +2,12 @@
 import { Link } from 'react-router-dom';
 import { services, servicesIntro } from '../data/services';
 import { useSEO } from '../hooks/useSEO';
-import { useReveal } from '../hooks/useReveal';
+import ServiceCard from '../components/ServiceCard';
 import './Services.css';
 
 const TITLE = 'Services — Web Development, AI Agents & Automation | Haseeb';
 const DESCRIPTION =
   'Web apps, AI agents, chatbots, RAG assistants, SaaS, DevOps and e-commerce for small businesses, built by Haseeb Ur Rehman in Lahore, Pakistan.';
-
-function ServiceCard({ service: s, index }) {
-  const ref = useReveal();
-  return (
-    <article
-      className="service-card reveal hover-lift"
-      ref={ref}
-      style={{ transitionDelay: `${(index % 3) * 80}ms` }}
-    >
-      <span className="service-num">{String(index + 1).padStart(2, '0')}</span>
-      <h3>{s.name}</h3>
-      <p>{s.desc}</p>
-
-      <div className="service-proof">
-        {s.proof ? (
-          <>
-            <span className="service-proof-note">{s.proof.note}</span>
-            <span className="service-proof-links">
-              {s.proof.links.map((l) => (
-                <Link key={l.to + l.label} to={l.to} className="link-sweep">
-                  {l.label}
-                </Link>
-              ))}
-            </span>
-          </>
-        ) : (
-          <span className="service-proof-note">Build service. No proof project yet.</span>
-        )}
-      </div>
-
-      <Link to="/contact" className="service-cta">
-        Talk to me about this →
-      </Link>
-    </article>
-  );
-}
 
 export default function Services() {
   useSEO(TITLE, DESCRIPTION);
