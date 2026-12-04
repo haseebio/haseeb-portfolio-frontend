@@ -36,6 +36,7 @@ export default function Footer() {
           <Link to="/projects" className="link-sweep">Work</Link>
           <Link to="/products" className="link-sweep">Products</Link>
           <Link to="/skills" className="link-sweep">Skills</Link>
+          <Link to="/services" className="link-sweep">Services</Link>
           <Link to="/blog" className="link-sweep">Blog</Link>
           <Link to="/contact" className="link-sweep">Contact</Link>
         </nav>

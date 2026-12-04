@@ -15,11 +15,15 @@ function CapabilityCard({ cap, index }) {
       <h3>{cap.title}</h3>
       <p>{cap.desc}</p>
       <div className="cap-tags">
-        {cap.tags.map((tag) => (
-          <span className="cap-tag" key={tag}>
-            {tag}
-          </span>
-        ))}
+        {cap.tags.map((tag) => {
+          const name = typeof tag === 'string' ? tag : tag.name;
+          const note = typeof tag === 'string' ? undefined : tag.note;
+          return (
+            <span className="cap-tag" key={name} title={note}>
+              {name}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

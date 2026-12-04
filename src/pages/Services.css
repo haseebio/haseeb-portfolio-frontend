@@ -1,0 +1,105 @@
+/* src/pages/Services.css — tokens only, same card language as the capability map */
+.services-hero {
+  padding: 96px 0 20px;
+  border-top: none;
+}
+
+.services-hero h1 {
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 16px 0 20px;
+}
+
+.services-hero .lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--coral);
+  margin-bottom: 12px;
+}
+
+.service-card h3 {
+  font-family: var(--font-disp);
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.service-card p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.service-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.service-proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.service-cta {
+  margin-top: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--coral);
+  text-decoration: none;
+}
+
+.service-cta:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-hero {
+    padding-top: 64px;
+  }
+}

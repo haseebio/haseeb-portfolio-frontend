@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BuildPipeline from '../components/BuildPipeline';
 import CapabilityMap from '../components/CapabilityMap';
+import ExpertSection from '../components/ExpertSection';
 import CoreCompetencies from '../components/CoreCompetencies';
 import ProjectShowcase from '../components/ProjectShowcase';
 import Typewriter from '../components/Typewriter';
@@ -73,6 +74,8 @@ export default function Home() {
           <CapabilityMap />
         </div>
       </section>
+
+      <ExpertSection />
 
       <section>
         <div className="wrap">

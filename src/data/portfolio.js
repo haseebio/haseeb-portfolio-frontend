@@ -74,42 +74,64 @@ export const capabilities = [
     icon: '🎨',
     title: 'Frontend',
     desc: 'Interfaces that respond fast and stay out of the way. React and Next.js for anything with routing and real state, TypeScript when a project is big enough to need it.',
-    tags: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS', 'Zustand', 'Recharts'],
+    tags: [
+      'React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS', 'Zustand', 'Recharts',
+      { name: 'Angular', note: 'A component-based TypeScript framework for large web apps.' },
+      { name: 'Redux Toolkit', note: 'Predictable shared state for complex React interfaces.' },
+    ],
   },
   {
     key: 'backend',
     icon: '⚙️',
     title: 'Backend',
     desc: 'APIs, auth flows, and server-side logic — FastAPI when Python fits better, Express when it doesn\u2019t. Auth is never an afterthought.',
-    tags: ['Node.js / Express', 'FastAPI (Python)', 'REST APIs', 'JWT + refresh rotation', 'Google OAuth 2.0', 'bcrypt', 'Helmet.js', 'CORS'],
+    tags: [
+      'Node.js / Express', 'FastAPI (Python)', 'REST APIs', 'JWT + refresh rotation', 'Google OAuth 2.0', 'bcrypt', 'Helmet.js', 'CORS',
+      { name: 'Django / Python', note: 'A batteries-included Python framework for building backends.' },
+      { name: 'GraphQL', note: 'An API style where the client asks for exactly the data it needs.' },
+    ],
   },
   {
     key: 'data',
     icon: '🗄️',
     title: 'Data',
     desc: 'Picking the database based on the shape of the problem — relational for structured records, document-based for flexible schemas — plus Python for analysis, forecasting, and visualization when the data calls for it.',
-    tags: ['MongoDB', 'Mongoose ODM', 'PostgreSQL', 'Redis', 'Python', 'scikit-learn', 'Matplotlib'],
+    tags: [
+      'MongoDB', 'Mongoose ODM', 'PostgreSQL', 'Redis', 'Python', 'scikit-learn', 'Matplotlib',
+      { name: 'MySQL', note: 'A relational database for structured records.' },
+    ],
   },
   {
     key: 'realtime',
     icon: '⚡',
     title: 'Real-time',
     desc: 'Live order updates, multi-room chat, anything that needs to feel instant instead of refreshed.',
-    tags: ['Socket.io', 'BullMQ queues'],
+    tags: [
+      'Socket.io', 'BullMQ queues',
+      { name: 'WebSockets', note: 'A persistent two-way connection for live updates.' },
+    ],
   },
   {
     key: 'ai',
     icon: '✨',
     title: 'AI / Automation',
     desc: 'Structured AI calls with hard budget caps — never free-text parsing, always a defined schema. Also use AI tooling directly to build faster.',
-    tags: ['Gemini API integration', 'Claude Code', 'GPT-4o-mini (via n8n)', 'Structured JSON pipelines'],
+    tags: [
+      'Gemini API integration', 'Claude Code', 'GPT-4o-mini (via n8n)', 'Structured JSON pipelines',
+      { name: 'OpenAI API', note: 'OpenAI models called from my own code, alongside Gemini.' },
+      { name: 'Autonomous Agents (LangChain)', note: 'Agents that plan steps and call tools to finish a job.' },
+      { name: 'Vector Databases (RAG — Pinecone / pgvector)', note: 'Stores embeddings so an assistant can search a business\u2019s own documents.' },
+    ],
   },
   {
     key: 'infra',
     icon: '🚀',
     title: 'Infra',
     desc: 'Getting a project from local machine to something with CI, a live URL, and — usually — zero hosting cost.',
-    tags: ['Git / GitHub', 'GitHub Actions CI/CD', 'Docker Compose', 'Vercel / Render / Netlify'],
+    tags: [
+      'Git / GitHub', 'GitHub Actions CI/CD', 'Docker Compose', 'Vercel / Render / Netlify',
+      { name: 'AWS Services', note: 'Amazon\u2019s cloud services for hosting and infrastructure.' },
+    ],
   },
 ];
 

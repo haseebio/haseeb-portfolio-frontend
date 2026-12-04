@@ -8,6 +8,7 @@ Full-Stack Developer based in Lahore, Pakistan, building with React, Next.js, No
 - [Projects](https://haseebio-portfolio.netlify.app/projects)
 - [Products](https://haseebio-portfolio.netlify.app/products)
 - [Skills](https://haseebio-portfolio.netlify.app/skills)
+- [Services](https://haseebio-portfolio.netlify.app/services)
 - [Blog](https://haseebio-portfolio.netlify.app/blog)
 - [Contact](https://haseebio-portfolio.netlify.app/contact)
 

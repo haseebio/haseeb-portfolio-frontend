@@ -334,7 +334,7 @@ export const blogPosts = [
     excerpt:
       'Hire a web developer in Pakistan: web, software, automation and AI agent development. See what to send, how I work and how to contact me.',
     date: '2026-11-24',
-    updated: '2026-11-27',
+    updated: '2026-12-04',
     readTime: '4 min read',
     tags: ['Services', 'Hiring', 'Contact'],
     primaryKeyword: 'hire a web developer in Pakistan',
@@ -368,6 +368,7 @@ export const blogPosts = [
           'AI agent development: an agent with one defined job, cost limits and a fallback. A good fit if you want AI inside a product or workflow.',
         ],
       },
+      { type: 'p', text: `[See all services →](/services)` },
       { type: 'h', text: 'Which service do you need?' },
       {
         type: 'list',

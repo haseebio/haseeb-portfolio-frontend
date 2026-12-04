@@ -1,5 +1,6 @@
 // src/pages/Skills.jsx
 import CapabilityMap from '../components/CapabilityMap';
+import ExpertSection from '../components/ExpertSection';
 import CoreCompetencies from '../components/CoreCompetencies';
 import { useSEO } from '../hooks/useSEO';
 import { pageMeta } from '../data/portfolio';
@@ -20,6 +21,8 @@ export default function Skills() {
           </p>
         </div>
       </header>
+
+      <ExpertSection />
 
       <section>
         <div className="wrap">
