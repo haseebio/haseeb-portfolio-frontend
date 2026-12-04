@@ -19,12 +19,166 @@
 
 export const blogPosts = [
   {
+    slug: 'how-i-build-software',
+    title: 'Software Development Workflow: How I Build From Idea to Product',
+    seoTitle: 'Software Development Workflow: Idea to Product',
+    excerpt:
+      'My software development workflow in five steps: idea, plan, build, AI and product. Real examples from products I built and run.',
+    date: '2026-12-04',
+    readTime: '4 min read',
+    tags: ['Workflow', 'Process', 'Building'],
+    primaryKeyword: 'software development workflow',
+    secondaryKeywords: [
+      'how I build software',
+      'full stack developer workflow',
+      'idea to product',
+      'solo developer workflow',
+      'AI in software development',
+    ],
+    body: [
+      {
+        type: 'p',
+        text: `My software development workflow has five steps: idea, plan, build, AI and product. I start from a real problem, plan before I write code, build the whole pipeline, add AI only where it removes real work, and ship something that is live.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known as haseebio, a full stack developer in Pakistan. This page shows how I build software for my own products, with real examples.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know how I go from idea to product, which rules I keep at every step, and where this workflow can go wrong.`,
+      },
+      { type: 'h', text: 'The five steps at a glance' },
+      {
+        type: 'list',
+        items: [
+          'Idea: a real problem worth solving.',
+          'Plan: research and architecture before code.',
+          'Build: interface, logic, data and API, wired together.',
+          'AI: only where it removes real work, with cost and structure controlled from day one.',
+          'Product: shipped and live, not a demo.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `This is my full stack developer workflow for my own products. The way I work with clients has more review points, and it is in [Web Development Process](/blog/web-development-process).`,
+      },
+      { type: 'h', text: 'My workflow, step by step' },
+      { type: 'h3', text: '1. Idea' },
+      {
+        type: 'p',
+        text: `I start with a real problem worth solving, not a technology looking for a use case.`,
+      },
+      {
+        type: 'p',
+        text: `LocalNodeOps started from one question: will this local LLM run on my hardware, before I download it? MapLeadX came from my own small-business outreach, where I look for businesses with no website and a public phone number.`,
+      },
+      { type: 'h3', text: '2. Plan' },
+      {
+        type: 'p',
+        text: `I research what is actually needed and rough out the architecture before writing code. That means the pages, the data, the API and where each part will be hosted.`,
+      },
+      {
+        type: 'p',
+        text: `StackRadar shows why. It began as a hackathon entry, and I rebuilt it as a production split-stack app with a Python and FastAPI backend and a Next.js frontend. The story is in [Hackathon to Production: Rebuilding StackRadar](/blog/stackradar-hackathon-to-production).`,
+      },
+      { type: 'h3', text: '3. Build' },
+      {
+        type: 'p',
+        text: `I build the interface, the logic, the data and the API that connects them, and I wire them together early. My main stack is React with Vite, Node and Express, and MongoDB, with Python and FastAPI or Next.js when a project needs them.`,
+      },
+      {
+        type: 'p',
+        text: `I build in small slices that I can test, so a problem shows up while it is still small.`,
+      },
+      { type: 'h3', text: '4. AI' },
+      {
+        type: 'p',
+        text: `I use AI in software development only where it removes real work. Cost and structure are controlled from day one, not added after the first bill.`,
+      },
+      {
+        type: 'p',
+        text: `In TicketHandler, Gemini triages support tickets. The output follows a fixed JSON schema, and a server-side cap limits requests per minute and per day. Tickets over the cap wait for manual triage. The reasoning is in [Why I Put a Hard Budget Cap on Every AI Call](/blog/hard-budget-cap-on-every-ai-call).`,
+      },
+      { type: 'h3', text: '5. Product' },
+      {
+        type: 'p',
+        text: `A project is not done until it is shipped and live, not a demo that stops after the pitch. localnodeops.com and truehomecalc.com are live. MapLeadX is not on the Chrome Web Store yet, so I call it coming soon, not live.`,
+      },
+      {
+        type: 'p',
+        text: `I also label what I haven't proven. Every hardware figure on localnodeops.com is tagged Estimated, because none has been reproduced on my hardware yet. You can open all three on the [Products page](/products).`,
+      },
+      { type: 'h', text: 'Rules I keep at every step' },
+      {
+        type: 'list',
+        items: [
+          'Simple interfaces: if a user needs a manual, the interface failed first.',
+          'Reliable systems: rate limits, budget caps and error handling before feature count.',
+          'Useful automation: AI where it removes real work, not because it is trendy.',
+          'Constant experimentation: I rebuilt StackRadar from a hackathon entry into a production app.',
+        ],
+      },
+      { type: 'h', text: 'Tools in my workflow' },
+      {
+        type: 'p',
+        text: `Git and GitHub for version control, GitHub Actions for CI/CD, Docker Compose, and Vercel, Render and Netlify for hosting.`,
+      },
+      { type: 'h', text: 'Where this workflow goes wrong' },
+      {
+        type: 'list',
+        items: [
+          'Skipping the plan, so the architecture is decided by accident',
+          'Adding AI because it is possible, not because it removes work',
+          'Stopping at a demo and never shipping',
+          'Presenting an estimate as a result',
+        ],
+      },
+      {
+        type: 'p',
+        text: `A solo developer workflow has no second reviewer, so I build the checks into each step. I'm a self-taught developer and a computer science student. My products are solo-built, I don't claim traffic or users, and the proof is that you can open them.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `If this software development workflow is how you want your project built, read how I work with clients in [Web Development Process](/blog/web-development-process). Then send me a short description through the [Contact page](/contact).`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What is your software development workflow?',
+        a: 'Five steps: idea, plan, build, AI and product. I start from a real problem, plan before code, build the whole pipeline, add AI only where it removes real work, and ship something live.',
+      },
+      {
+        q: 'What do you do before writing code?',
+        a: 'I research what is actually needed and rough out the architecture: the pages, the data, the API and the hosting.',
+      },
+      {
+        q: 'When do you add AI to a project?',
+        a: 'Only where it removes real work. Cost limits and a fixed output structure are part of the design from day one.',
+      },
+      {
+        q: 'How do you decide a project is finished?',
+        a: 'It is shipped and live, not a demo. If something is not live yet, I say so, like MapLeadX, which is coming soon.',
+      },
+      {
+        q: 'Is this the same process you use for clients?',
+        a: 'The client version has six steps with more review points. It is explained in the [Web Development Process](/blog/web-development-process) guide.',
+      },
+    ],
+  },
+  {
     slug: 'web-development-process',
     title: 'Web Development Process: How I Work With Clients Step by Step',
     seoTitle: 'Web Development Process: How I Work With Clients',
     excerpt:
       'My web development process in six steps: discovery, planning, design, build, quality checks and launch. See the standards I follow.',
     date: '2026-11-27',
+    updated: '2026-12-04',
     readTime: '4 min read',
     tags: ['Process', 'Clients', 'Standards'],
     primaryKeyword: 'web development process',
@@ -143,7 +297,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me, and [Software Development Workflow](/blog/how-i-build-software), on how I build my own products.`,
       },
     ],
     faq: [
@@ -512,7 +666,7 @@ export const blogPosts = [
     excerpt:
       'Website developer in Lahore, Pakistan. I plan, design and build websites and web apps. See live projects, how I work, and how to contact me.',
     date: '2026-11-11',
-    updated: '2026-11-27',
+    updated: '2026-12-04',
     readTime: '5 min read',
     tags: ['Web Dev', 'UI/UX', 'MERN'],
     primaryKeyword: 'website developer in Pakistan',
@@ -631,7 +785,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Web Development Process](/blog/web-development-process), on how I work with clients step by step.`,
+        text: `Also on this site: [Web Development Process](/blog/web-development-process), on how I work with clients step by step, and [Software Development Workflow](/blog/how-i-build-software), on how I build my own products.`,
       },
     ],
     faq: [

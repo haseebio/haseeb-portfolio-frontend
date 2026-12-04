@@ -45,14 +45,21 @@
 
   <url>
     <loc>https://haseebio-portfolio.netlify.app/blog</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
+    <loc>https://haseebio-portfolio.netlify.app/blog/how-i-build-software</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://haseebio-portfolio.netlify.app/blog/web-development-process</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -73,7 +80,7 @@
 
   <url>
     <loc>https://haseebio-portfolio.netlify.app/blog/website-developer-in-pakistan</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

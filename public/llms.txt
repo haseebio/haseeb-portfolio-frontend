@@ -15,6 +15,7 @@ Full-Stack Developer based in Lahore, Pakistan, building with React, Next.js, No
 - [Website Developer in Pakistan](https://haseebio-portfolio.netlify.app/blog/website-developer-in-pakistan)
 - [AI Engineer in Pakistan](https://haseebio-portfolio.netlify.app/blog/ai-engineer-in-pakistan)
 - [Hire a Web Developer in Pakistan](https://haseebio-portfolio.netlify.app/blog/hire-a-web-developer-in-pakistan)
+- [Software Development Workflow](https://haseebio-portfolio.netlify.app/blog/how-i-build-software)
 - [Web Development Process](https://haseebio-portfolio.netlify.app/blog/web-development-process)
 
 ## Case studies
