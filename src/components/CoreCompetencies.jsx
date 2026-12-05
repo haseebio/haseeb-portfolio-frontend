@@ -14,9 +14,11 @@ function CompetencyCard({ item, index }) {
     >
       <h3>{item.title}</h3>
       <p>{item.desc}</p>
-      <Link to={item.projectPath} className="competency-link">
-        {item.projectLabel} →
-      </Link>
+      {item.projectPath && (
+        <Link to={item.projectPath} className="competency-link">
+          {item.projectLabel} →
+        </Link>
+      )}
     </div>
   );
 }

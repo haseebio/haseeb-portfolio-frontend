@@ -13,7 +13,7 @@ export const services = [
     name: 'Multi-Agent AI & Workflow Automation',
     desc: 'AI agents that handle a repetitive job from start to finish. They read the input, decide, and update your tools, so you can focus on the business.',
     proof: {
-      note: 'Working example: AI-powered support ticket triage with Gemini and a fixed JSON output.',
+      note: 'Working example: AI-powered support ticket triage using free API keys (Gemini), with structured JSON output.',
       links: [{ label: 'TicketHandler', to: '/projects#tickethandler' }],
     },
   },
@@ -40,14 +40,14 @@ export const services = [
     name: 'Intelligent Conversational Chatbots',
     desc: 'Chatbots for your website, WhatsApp and Telegram that answer questions around the clock and hand over to a person when it matters.',
     proof: {
-      note: 'Related work: AI triage built with a fixed output format. It is not a shipped chatbot.',
+      note: 'Related work: AI-powered support ticket triage using free API keys (Gemini), with structured JSON output. It is not a shipped chatbot.',
       links: [{ label: 'TicketHandler', to: '/projects#tickethandler' }],
     },
   },
   {
     id: 'saas',
     name: 'Scalable Multi-Tenant SaaS Development',
-    desc: 'Take an idea from MVP to a commercial product: multi-user accounts, billing, roles and room to grow.',
+    desc: 'Take an idea from MVP to a commercial product: multi-user accounts, roles and room to grow.',
     proof: {
       note: 'Related work: full-stack products I built and run.',
       links: [
@@ -61,10 +61,7 @@ export const services = [
     id: 'web-apps',
     name: 'Modern Web Application Engineering',
     desc: 'Fast, high-converting websites and web apps that load quickly and work on every screen.',
-    proof: {
-      note: 'Client work: a full-stack e-commerce platform. It is not live yet.',
-      links: [{ label: 'SK Traders', to: '/projects#sk-traders' }],
-    },
+    proof: BUILD,
   },
   {
     id: 'mobile',
@@ -91,10 +88,7 @@ export const services = [
     id: 'ecommerce',
     name: 'E-Commerce & Digital Store',
     desc: "An online store with secure payments and a checkout that doesn't lose buyers.",
-    proof: {
-      note: 'Client work: a storefront, admin panel and backend API. It is not live yet.',
-      links: [{ label: 'SK Traders', to: '/projects#sk-traders' }],
-    },
+    proof: BUILD,
   },
 ];
 
@@ -108,7 +102,7 @@ export const expertItems = [
   },
   {
     title: 'Full-Stack Web & SaaS Development',
-    line: 'I ship complete products, not demos: frontend, backend, database, billing, deploys.',
+    line: 'I ship complete products, not demos: frontend, backend, database, deploys.',
     proofLabel: 'Proof',
     links: [
       { label: 'StackRadar', to: '/projects#stackradar' },

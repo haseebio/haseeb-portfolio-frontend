@@ -143,7 +143,7 @@ export const principles = [
 ];
 
 // The three highlighted projects — LocalNodeOps leads as the main project;
-// StackRadar and TicketHandler follow. SK Traders now sits at the end of otherProjects.
+// StackRadar and TicketHandler follow.
 export const featuredProjects = [
   {
     id: 'localnodeops',
@@ -181,7 +181,7 @@ export const featuredProjects = [
     title: 'TicketHandler',
     tagline: 'AI-powered support ticket triage',
     problem: 'Support tickets pile up unsorted — no consistent priority, category, or routing until a human reads every single one.',
-    build: 'Tickets are auto-categorized, prioritized, and summarized on submission using Gemini, then routed by rule. Every AI call returns one fixed JSON schema — no free-text parsing anywhere in the pipeline.',
+    build: 'AI-powered support ticket triage using free API keys (Gemini), with structured JSON output. Tickets are auto-categorized, prioritized, and summarized on submission, then routed by rule. Every AI call returns one fixed JSON schema — no free-text parsing anywhere in the pipeline.',
     challenge: 'Keeping AI cost predictable: hard caps at 10 requests/min and 800/day, enforced server-side, with 12 automated tests covering the triage logic and budget enforcement specifically.',
     tags: ['Node/Express', 'Next.js', 'Postgres', 'Gemini AI', 'JWT auth'],
     status: 'Live',
@@ -223,21 +223,6 @@ export const otherProjects = [
     role: 'Personal project',
     period: null,
   },
-  {
-    id: 'sk-traders',
-    num: '06',
-    title: 'SK Traders',
-    tagline: 'Freelance full-stack e-commerce platform',
-    problem: 'A Lahore laptop retailer needed a real e-commerce system — storefront, order management, and local payment methods, not just a product catalog.',
-    build: 'Architected a 3-application system — storefront, admin panel, and backend API — using React, Node.js, and Express with MongoDB, spanning 100+ source files. Owned it end-to-end, working directly with the client on requirements. Built REST endpoints supporting 500+ concurrent users with rate limiting and failsafe database timeouts.',
-    challenge: 'Security and reliability under real usage: JWT with refresh token rotation, Google OAuth 2.0, bcrypt password hashing, Helmet.js, a strict CORS whitelist, and server-side validation on every route — plus optimizing Mongoose schema design for fast lookups on indexed fields.',
-    tags: ['React', 'Node/Express', 'MongoDB', 'JWT + OAuth', 'Socket.io'],
-    status: 'Client work — not live yet',
-    liveUrl: null,
-    repoUrl: null,
-    role: 'Freelance Full-Stack Developer',
-    period: 'Jun 2026 – Present',
-  },
 ];
 
 export const projects = [...featuredProjects, ...otherProjects];
@@ -275,8 +260,6 @@ export const coreCompetencies = [
     key: 'crud',
     title: 'CRUD Operations',
     desc: 'Every project starts with getting data creation, retrieval, updates, and deletes right — validated input and indexed queries, before anything else works.',
-    projectPath: '/projects#sk-traders',
-    projectLabel: 'See it in SK Traders',
   },
   {
     key: 'api',
@@ -289,8 +272,6 @@ export const coreCompetencies = [
     key: 'auth',
     title: 'Auth & Security',
     desc: 'JWT with refresh token rotation, Google OAuth 2.0, bcrypt hashing — auth that\u2019s designed in from the start, not bolted on at the end.',
-    projectPath: '/projects#sk-traders',
-    projectLabel: 'See it in SK Traders',
   },
   {
     key: 'realtime',
