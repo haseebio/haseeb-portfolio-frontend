@@ -19,12 +19,160 @@
 
 export const blogPosts = [
   {
+    slug: 'how-i-built-localnodeops',
+    title: 'How I Built a VRAM Calculator for Local LLMs (LocalNodeOps)',
+    seoTitle: 'How I Built a VRAM Calculator for Local LLMs',
+    excerpt:
+      'How I built LocalNodeOps, a free VRAM calculator for local LLMs, with real GGUF file sizes, a public formula and honest Estimated labels.',
+    date: '2026-12-27',
+    readTime: '5 min read',
+    tags: ['Case Study', 'LocalNodeOps', 'Local AI'],
+    primaryKeyword: 'VRAM calculator',
+    secondaryKeywords: ['local LLM', 'GPU Matchmaker', 'GGUF file sizes', 'KV cache', 'Hugging Face API'],
+    body: [
+      {
+        type: 'p',
+        text: `I built LocalNodeOps to answer one question before you download a model: will this local LLM run on my hardware? It is a free VRAM calculator and GPU Matchmaker. The weights in every calculation are real GGUF file sizes, and every figure is labelled Verified, Community-reported or Estimated.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known as haseebio, a full stack developer in Pakistan. This case study shows how I built it, and what I won't claim about it.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know how a VRAM calculator works, the formula behind mine, and how I handled the numbers I couldn't verify.`,
+      },
+      { type: 'h', text: 'The problem' },
+      {
+        type: 'p',
+        text: `Running a local LLM starts with guessing. Model pages list parameter counts, not what fits in your GPU memory. People download a multi-gigabyte file, load it, and find out it does not fit.`,
+      },
+      {
+        type: 'p',
+        text: `I wanted the answer before the download. That meant a VRAM calculator built on the real size of the file, not on a rough rule of thumb.`,
+      },
+      { type: 'h', text: 'What a VRAM calculator has to account for' },
+      {
+        type: 'p',
+        text: `A useful VRAM calculator for a local LLM has to cover four things, not one.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Weights: the model file itself. For GGUF models this is the actual file size at the chosen quantization.',
+          'KV cache: memory the model uses to remember the conversation. It grows with context length.',
+          'Quantization: lower-bit versions such as Q4_K_M shrink the weights, with some quality trade-off.',
+          'CPU offload: layers that do not fit in VRAM can run from system RAM, at a speed cost.',
+        ],
+      },
+      { type: 'h', text: 'How I built it' },
+      {
+        type: 'p',
+        text: `LocalNodeOps is a static site, so it loads fast and needs no backend. The calculator runs entirely in your browser, with no sign-up.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Astro and Tailwind, deployed on Vercel.',
+          'A Hugging Face API sync at build time, so model file sizes come from the real repositories.',
+          'GPU Matchmaker: pick your GPU and see which models fit.',
+          'VRAM Calculator: pick a model, quantization and context length and see the memory needed.',
+          '21 synced models, with 14 guides alongside them.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `Syncing at build time matters. The numbers come from real GGUF file sizes, so I'm not typing them in by hand.`,
+      },
+      { type: 'h', text: 'The formula, in public' },
+      {
+        type: 'p',
+        text: `I publish the formula instead of hiding it. Total VRAM = (weights + KV cache) × 1.10. The extra 10 percent is headroom for runtime overhead.`,
+      },
+      {
+        type: 'p',
+        text: `Example: Meta-Llama-3.1-8B-Instruct at Q4_K_M with an 8K context in llama.cpp comes to 6.1 GB. That is an estimate from the formula, not a benchmark.`,
+      },
+      { type: 'h', text: 'The decision I care about most: honest labels' },
+      {
+        type: 'p',
+        text: `Every figure carries a label: Verified, Community-reported or Estimated. Most of mine are Estimated, and the site says so, with the wording Estimated — not yet benchmarked.`,
+      },
+      {
+        type: 'p',
+        text: `I have not reproduced any hardware card on my own hardware. So I do not claim to have. A calculator that sounds sure about numbers it never tested is worse than none.`,
+      },
+      { type: 'h', text: 'Mistakes to avoid when sizing a local LLM' },
+      {
+        type: 'list',
+        items: [
+          'Counting only the weights and forgetting the KV cache.',
+          'Ignoring that a longer context window needs more memory.',
+          'Assuming all your memory is usable. On a Mac Mini M4 with 16 GB, about 12 GB is usable for a model (an estimate).',
+          'Treating an estimate as a benchmark.',
+        ],
+      },
+      { type: 'h', text: 'What I would repeat on the next project' },
+      {
+        type: 'list',
+        items: [
+          'Publish the formula so people can check it.',
+          'Use real data sources instead of typed-in numbers.',
+          'Label what is verified and what is not.',
+          'Keep the tool free and browser-only, with no sign-up.',
+        ],
+      },
+      { type: 'h', text: 'Limits' },
+      {
+        type: 'p',
+        text: `LocalNodeOps is a solo project. Most figures are estimates, not benchmarks. Some links on the site may earn me a commission if you buy through them, and that does not change the numbers shown.`,
+      },
+      { type: 'h', text: 'Try it' },
+      {
+        type: 'p',
+        text: `You can use the calculator at [LocalNodeOps](https://localnodeops.com), which includes 14 guides. To see how it fits with my other products, visit [My Products](/products#localnodeops).`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Want a tool like this, or another product built from a real problem? Send me a short description through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [Software Development Workflow](/blog/how-i-build-software), on how I build my own products, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Why I Put a Hard Budget Cap on Every AI Call](/blog/hard-budget-cap-on-every-ai-call), on controlling AI cost.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What is a VRAM calculator?',
+        a: 'A tool that estimates how much GPU memory a model needs: the weights plus the KV cache, with some overhead. It tells you whether a local LLM fits before you download it.',
+      },
+      {
+        q: 'How much VRAM does a local LLM need?',
+        a: 'It depends on the model size, quantization and context length. My example: Meta-Llama-3.1-8B-Instruct at Q4_K_M, 8K context, comes to about 6.1 GB. That is an estimate, not a benchmark.',
+      },
+      {
+        q: 'What is the KV cache?',
+        a: 'Memory the model uses to keep track of the conversation so far. It grows as the context window grows, so a longer context needs more VRAM.',
+      },
+      {
+        q: 'Are the figures benchmarked?',
+        a: 'Not yet. Each figure is labelled Verified, Community-reported or Estimated, and most are Estimated. I have not reproduced any hardware card on my own hardware.',
+      },
+      {
+        q: 'Is LocalNodeOps free?',
+        a: 'Yes. The calculator is free and runs in your browser with no sign-up. Some links may earn a commission, which does not change the numbers.',
+      },
+    ],
+  },
+  {
     slug: 'how-i-build-software',
     title: 'Software Development Workflow: How I Build From Idea to Product',
     seoTitle: 'Software Development Workflow: Idea to Product',
     excerpt:
       'My software development workflow in five steps: idea, plan, build, AI and product. Real examples from products I built and run.',
     date: '2026-12-04',
+    updated: '2026-12-27',
     readTime: '4 min read',
     tags: ['Workflow', 'Process', 'Building'],
     primaryKeyword: 'software development workflow',
@@ -145,7 +293,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me.`,
+        text: `Also on this site: [Website Developer in Pakistan](/blog/website-developer-in-pakistan), on how I plan, design and build web apps, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Hire a Web Developer in Pakistan](/blog/hire-a-web-developer-in-pakistan), on services and how to contact me, and [How I Built a VRAM Calculator for Local LLMs](/blog/how-i-built-localnodeops), a case study of my own product.`,
       },
     ],
     faq: [

@@ -142,8 +142,9 @@ export const principles = [
   { title: 'Constant experimentation.', desc: 'Rebuilding StackRadar from a hackathon entry into a real production split-stack app.' },
 ];
 
-// The three highlighted projects — LocalNodeOps leads as the main project;
-// StackRadar and TicketHandler follow.
+// The highlighted projects — LocalNodeOps leads (it is a product, shown on
+// /products and as the homepage card, so the Work page filters it out).
+// ShowNest and Night Desk head the Work page, then StackRadar and TicketHandler.
 export const featuredProjects = [
   {
     id: 'localnodeops',
@@ -161,8 +162,38 @@ export const featuredProjects = [
     period: null,
   },
   {
-    id: 'stackradar',
+    id: 'shownest',
     num: '02',
+    title: 'ShowNest',
+    tagline: 'WhatsApp AI qualification and viewing booking platform for Dubai real-estate agents',
+    problem: 'Dubai agents lose leads because enquiries come in at all hours and nobody qualifies the buyer or books the viewing fast enough.',
+    build: 'A full platform with an AI buyer chat, listing search over the agent\'s listings, viewing booking, and a live agent dashboard. By a script count the build is 178 files and 24,428 lines, with 41 REST endpoints plus GraphQL, 15 pages, 13 database tables and 293 automated checks.',
+    challenge: 'A live test on 25 Dec passed 50 of 52 checks, including a verified demo viewing booking. Honest limit: WhatsApp sending needs a Meta token and is not connected yet, so there are no live WhatsApp replies. The AI chat, booking and dashboard are what works today.',
+    tags: ['Next.js', 'Express', 'FastAPI', 'LangChain', 'PostgreSQL', 'Redis/Valkey', 'Socket.io', 'Gemini AI', 'Docker', 'Render'],
+    status: 'Live — pilot not started yet',
+    liveUrl: 'https://shownest-web.onrender.com',
+    repoUrl: 'https://github.com/haseebio/shownest',
+    role: 'Solo builder, full-stack + AI',
+    period: null,
+  },
+  {
+    id: 'night-desk',
+    num: '03',
+    title: 'Night Desk',
+    tagline: 'AI enquiry answering and booking demo for agencies to show clients',
+    problem: 'Clinics and small businesses lose enquiries after hours because nobody answers or books the appointment.',
+    build: 'A live demo for a fictional clinic, Northgate Dental, clearly labelled DEMO. It answers enquiries with real AI, books appointments, and shows every lead in an agent dashboard with a follow-up checklist.',
+    challenge: 'QA tested with 105 of 105 checks passing. If the AI key fails, it shows a fallback badge instead of pretending. Honest limit: dashboard data resets when the server restarts, so it does not store real leads permanently.',
+    tags: ['Next.js', 'React', 'Node.js', 'Gemini AI', 'SQLite', 'Render'],
+    status: 'Live demo — not client work',
+    liveUrl: 'https://night-desk-ht3v.onrender.com',
+    repoUrl: 'https://github.com/haseebio/night-desk',
+    role: 'Solo builder, full-stack + AI',
+    period: null,
+  },
+  {
+    id: 'stackradar',
+    num: '04',
     title: 'StackRadar',
     tagline: 'AI-powered tech-stack trend analyzer',
     problem: 'Developers pick technologies based on hype, not evidence — what\u2019s actually in demand vs. what\u2019s loud on social media.',
@@ -177,7 +208,7 @@ export const featuredProjects = [
   },
   {
     id: 'tickethandler',
-    num: '03',
+    num: '05',
     title: 'TicketHandler',
     tagline: 'AI-powered support ticket triage',
     problem: 'Support tickets pile up unsorted — no consistent priority, category, or routing until a human reads every single one.',
@@ -195,7 +226,7 @@ export const featuredProjects = [
 export const otherProjects = [
   {
     id: 'openchat',
-    num: '04',
+    num: '06',
     title: 'Real-Time Multi-Room Chat App',
     tagline: 'Socket.io-based multi-room chat',
     problem: 'Wanted a real-time messaging system that handles multiple concurrent chat rooms cleanly, not just a single global feed.',
@@ -210,7 +241,7 @@ export const otherProjects = [
   },
   {
     id: 'website-health-checker',
-    num: '05',
+    num: '07',
     title: 'Website Health Checker',
     tagline: 'Core personal portfolio project',
     problem: 'Wanted a quick way to check a website\u2019s health without digging through multiple separate tools.',
