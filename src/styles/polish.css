@@ -1,0 +1,181 @@
+/* src/styles/polish.css
+   Experience pass: contrast, tap targets, focus, press feedback, line length.
+   Loaded after the page styles; colours and layout are unchanged apart from the
+   AA text-contrast fixes below (light theme only). */
+
+/* AA contrast for small text on light backgrounds (measured: coral #FF6B4A is 2.6–2.8:1) */
+:root:not([data-theme='dark']) {
+  --coral-text: #C7381A;
+  --ink-soft: #636A76;
+}
+
+:root[data-theme='dark'] {
+  --coral-text: var(--coral);
+}
+
+.eyebrow,
+.read-article,
+.copy-feedback,
+.contact-email:hover,
+.contact-link:hover,
+.btn-ghost:hover,
+.link-sweep:hover,
+.faq-item summary::after {
+  color: var(--coral-text);
+}
+
+.field-error,
+.form-status.error {
+  color: #B3261E;
+}
+
+[data-theme='dark'] .field-error,
+[data-theme='dark'] .form-status.error {
+  color: #FF8A80;
+}
+
+/* Visible keyboard focus on form controls (replaces outline:none) */
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Error state shown with an icon cue as well as colour */
+.field-error::before {
+  content: '! ';
+  font-weight: 700;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+/* Tap targets: 44px minimum */
+.btn {
+  min-height: 44px;
+}
+
+.social-sidebar a {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.contact-link,
+.elsewhere-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Press feedback under 100ms */
+.btn:active,
+.copy-btn:active {
+  transform: scale(0.96);
+}
+
+/* Readable line length */
+.lead,
+.care-text,
+.about-bio-line,
+.faq-item p,
+.showcase-description p {
+  max-width: 65ch;
+}
+
+/* Primary CTA full width on phones */
+@media (max-width: 560px) {
+  .cta-row .btn-primary,
+  .about-cta .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* FAQ: chevron-style rotation and height glide where the browser supports it */
+.faq-item summary::after {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.25s ease, content-visibility 0.25s ease allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .copy-btn:active {
+    transform: none;
+  }
+  .faq-item::details-content {
+    transition: none;
+  }
+  .send-spinner {
+    animation-duration: 1.6s;
+  }
+}
+
+/* Remaining 44px tap targets (padding only, no visual redesign) */
+.nav-links a,
+.logo,
+.service-cta,
+.competency-link,
+.footer-links a,
+a.contact-email,
+.showcase-links .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.theme-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.faq-item summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faq-item {
+  padding-block: 6px;
+}
+
+.form-field input {
+  min-height: 44px;
+}
+
+/* Inline text links inside body copy keep their size but get a roomier hit area */
+p a,
+li a {
+  padding-block: 2px;
+}
+
+.nav-links a {
+  padding-inline: 8px;
+}
+
+.product-card-link,
+.footer-social a,
+.icon-grid a,
+.elsewhere-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}

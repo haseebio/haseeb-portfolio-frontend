@@ -6,7 +6,7 @@ import './ContactPanel.css';
 export default function ContactPanel() {
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | error | success
+  const [status, setStatus] = useState('idle'); // idle | sending | success
   const [errors, setErrors] = useState({});
 
   const handleCopy = async () => {
@@ -19,39 +19,72 @@ export default function ContactPanel() {
     }
   };
 
-  const validate = () => {
-    const next = {};
-    if (!form.name.trim()) next.name = 'Name is required';
-    if (!form.email.trim()) next.email = 'Email is required';
-    else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email';
-    if (!form.message.trim()) next.message = 'Message is required';
-    return next;
+  const check = (field, value) => {
+    const v = value.trim();
+    if (field === 'name') return v ? '' : 'Enter your name so I know who to reply to.';
+    if (field === 'email') {
+      if (!v) return 'Enter your email so I can reply.';
+      return /^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter a valid email like name@example.com.';
+    }
+    return v ? '' : 'Write a short message about what you need.';
+  };
+
+  const handleChange = (field) => (e) => {
+    const value = e.target.value;
+    setForm((f) => ({ ...f, [field]: value }));
+    if (errors[field]) setErrors((er) => ({ ...er, [field]: check(field, value) }));
+    if (status === 'success') setStatus('idle');
+  };
+
+  const handleBlur = (field) => () => {
+    setErrors((er) => ({ ...er, [field]: check(field, form[field]) }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const next = validate();
+    const next = {};
+    Object.keys(form).forEach((k) => {
+      const msg = check(k, form[k]);
+      if (msg) next[k] = msg;
+    });
     setErrors(next);
     if (Object.keys(next).length > 0) {
-      setStatus('error');
+      document.getElementById(Object.keys(next)[0])?.focus();
       return;
     }
+    setStatus('sending');
     // No backend wired yet — mailto fallback keeps this honest about what exists.
     const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus('success');
+    setTimeout(() => setStatus('success'), 700);
   };
+
+  const field = (id, label, input) => (
+    <div className="form-field">
+      <label htmlFor={id}>{label}</label>
+      {input}
+      {errors[id] && (
+        <span className="field-error" id={`${id}-error`} role="alert">
+          {errors[id]}
+        </span>
+      )}
+    </div>
+  );
 
   return (
     <div className="contact-panel">
       <div className="contact-direct">
         <div className="contact-row">
           <span className="contact-row-label">Direct</span>
-          <button type="button" className="contact-email" onClick={handleCopy}>
-            {profile.email}
-            <span className="copy-feedback">{copied ? 'Copied' : 'Click to copy'}</span>
-          </button>
+          <span className="contact-email-wrap">
+            <a className="contact-email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <button type="button" className="copy-btn" onClick={handleCopy} aria-label="Copy email address">
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </span>
         </div>
         <div className="contact-row">
           <span className="contact-row-label">Phone</span>
@@ -84,44 +117,52 @@ export default function ContactPanel() {
       </div>
 
       <form className="contact-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-field">
-          <label htmlFor="name">Name</label>
+        {field('name', 'Name', (
           <input
             id="name"
             type="text"
+            autoComplete="name"
             value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            onChange={handleChange('name')}
+            onBlur={handleBlur('name')}
             aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'name-error' : undefined}
           />
-          {errors.name && <span className="field-error">{errors.name}</span>}
-        </div>
-        <div className="form-field">
-          <label htmlFor="email">Email</label>
+        ))}
+        {field('email', 'Email', (
           <input
             id="email"
             type="email"
+            autoComplete="email"
             value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+            onChange={handleChange('email')}
+            onBlur={handleBlur('email')}
             aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email && <span className="field-error">{errors.email}</span>}
-        </div>
-        <div className="form-field">
-          <label htmlFor="message">Message</label>
+        ))}
+        {field('message', 'Message', (
           <textarea
             id="message"
             rows="4"
             value={form.message}
-            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+            onChange={handleChange('message')}
+            onBlur={handleBlur('message')}
             aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? 'message-error' : undefined}
           />
-          {errors.message && <span className="field-error">{errors.message}</span>}
-        </div>
-        <button type="submit" className="btn btn-primary">
-          Send →
+        ))}
+        <button
+          type="submit"
+          className={`btn btn-primary send-btn is-${status}`}
+          disabled={status === 'sending'}
+          aria-live="polite"
+        >
+          {status === 'sending' && <span className="send-spinner" aria-hidden="true" />}
+          {status === 'idle' && 'Send message'}
+          {status === 'sending' && 'Opening your email app…'}
+          {status === 'success' && '✓ Email app opened'}
         </button>
-        {status === 'success' && <p className="form-status success">Opening your email client…</p>}
-        {status === 'error' && <p className="form-status error">Fix the fields above and try again.</p>}
       </form>
     </div>
   );

@@ -172,3 +172,68 @@
 .form-status.error {
   color: #d9534f;
 }
+.contact-email-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+a.contact-email {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+
+a.contact-email:hover {
+  text-decoration-color: var(--coral);
+}
+
+.copy-btn {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.copy-btn:hover {
+  border-color: var(--coral);
+}
+
+.send-btn {
+  justify-content: center;
+  min-width: 190px;
+}
+
+.send-btn:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.send-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(28, 19, 16, 0.3);
+  border-top-color: #1c1310;
+  border-radius: 50%;
+  animation: send-spin 0.7s linear infinite;
+}
+
+@keyframes send-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .send-btn {
+    width: 100%;
+  }
+}

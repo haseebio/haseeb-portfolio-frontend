@@ -1,175 +1,183 @@
-// src/pages/Home.jsx
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import BuildPipeline from '../components/BuildPipeline';
-import ServiceCard from '../components/ServiceCard';
-import ExpertSection from '../components/ExpertSection';
-import CoreCompetencies from '../components/CoreCompetencies';
-import ProjectShowcase from '../components/ProjectShowcase';
-import Typewriter from '../components/Typewriter';
-import TypewriterHeadline from '../components/TypewriterHeadline';
-import { heroCopy, principles, featuredProjects, profile, pageMeta } from '../data/portfolio';
-import { products } from '../data/products';
-import { services } from '../data/services';
-import { useSEO } from '../hooks/useSEO';
-import './Home.css';
-import './Products.css';
+/* src/pages/About.css */
 
-export default function Home() {
-  const featured = featuredProjects[0];
-  const [roleDone, setRoleDone] = useState(false);
-  useSEO(pageMeta.home.title, pageMeta.home.description);
+.about-hero {
+  padding: 96px 0 20px;
+  border-top: none;
+}
 
-  return (
-    <>
-      <header className="hero hero-centered">
-        <div className="wrap">
-          <div className="hero-photo-ring">
-            <img src="/haseebio.main.jpeg" alt={profile.name} className="hero-photo" width="400" height="400" fetchpriority="high" />
-          </div>
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
 
-          <p className="hero-role">
-            <Typewriter
-              text="Full Stack + AI Engineer"
-              onDone={() => setTimeout(() => setRoleDone(true), 300)}
-            />
-          </p>
+@media (max-width: 860px) {
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-photo-ring {
+    order: -1;
+    margin: 0 auto;
+  }
+}
 
-          <h1 className="hero-headline-centered">
-            <TypewriterHeadline
-              start={roleDone}
-              segments={[
-                { text: `${heroCopy.headline[0]} `, accent: false },
-                { text: heroCopy.headline[1], accent: true },
-              ]}
-            />
-          </h1>
+.about-photo-ring {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 24px;
+  margin: 0 auto;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  box-shadow: 0 0 60px 14px rgba(255, 107, 74, 0.32), 0 0 110px 26px rgba(255, 201, 60, 0.16);
+  transition: transform 0.35s ease;
+}
 
-          <div className="cta-row cta-row-large hero-cta-centered">
-            <Link to="/projects" className="btn btn-primary">
-              Explore what I've built →
-            </Link>
-            <Link to="/contact" className="btn btn-ghost">
-              Let's connect
-            </Link>
-          </div>
-        </div>
-      </header>
+.about-photo-ring:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
 
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">How I build</div>
-            <h2>From idea to shipped product</h2>
-          </div>
-          <BuildPipeline />
-        </div>
-      </section>
+.about-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+  border: 5px solid var(--bg);
+}
 
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Services</div>
-            <h2>What I can build for you.</h2>
-          </div>
-          <div className="services-grid">
-            {services.map((s, i) => (
-              <ServiceCard key={s.id} service={s} index={i} />
-            ))}
-          </div>
-          <p className="services-more">
-            <Link to="/services" className="product-card-link">
-              See all services →
-            </Link>
-          </p>
-        </div>
-      </section>
+@media (prefers-reduced-motion: reduce) {
+  .about-photo-ring {
+    transition: none;
+  }
+  .about-photo-ring:hover {
+    transform: none;
+  }
+}
 
-      <ExpertSection />
+.about-hero h1 {
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 16px 0 12px;
+  max-width: 24ch;
+}
 
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Core competencies</div>
-            <h2>What ties every project together</h2>
-          </div>
-          <CoreCompetencies />
-        </div>
-      </section>
+.about-role-tagline {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--coral);
+  margin-bottom: 14px;
+}
 
-      {/* THE ONLY SPECIAL PART — 4 principles, each its own full-page panel,
-          sticky-stacked so each one rises over the previous as you scroll. */}
-      <section className="principles-scroll">
-        {principles.map((item, i) => (
-          <div key={item.title} className={`principle-panel principle-panel-${i + 1}`}>
-            <div className="wrap principle-panel-inner">
-              <span className="principle-panel-num">0{i + 1}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          </div>
-        ))}
-      </section>
+.about-bio-line {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
 
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">What I've actually built</div>
-            <h2>One to start with.</h2>
-          </div>
-          <ProjectShowcase project={featured} />
-          <Link to="/projects" className="btn btn-ghost" style={{ marginTop: 8 }}>
-            See everything →
-          </Link>
-        </div>
-      </section>
+.about-status-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
 
-      <section>
-        <div className="wrap">
-          <div className="section-head">
-            <div className="eyebrow">Built and run by me</div>
-            <h2>My Products</h2>
-            <p className="products-intro">
-              Products I built and run myself. They are not client work and not demos.
-            </p>
-          </div>
-          <div className="products-grid">
-            {products.map((p) => (
-              <article key={p.id} className="product-card hover-lift">
-                <h3>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="link-sweep">
-                    {p.name}
-                  </a>
-                </h3>
-                <p className="product-card-tagline">{p.tagline}</p>
-                <p className="product-card-line">{p.cardLine}</p>
-                <p className="product-status">
-                  <span className={`product-dot${p.live ? ' is-live' : ''}`} />
-                  {p.live ? 'Live' : p.status}
-                </p>
-                <Link to={`/products#${p.id}`} className="product-card-link">
-                  See how it works →
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+.about-status-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #1a7f4e;
+  font-weight: 600;
+}
 
-      <section className="closing-cta">
-        <div className="wrap closing-cta-inner">
-          <h2>Got something you want built?</h2>
-          <p>I'm open to freelance work and internships — reach out and let's talk about it.</p>
-          <Link to="/contact" className="btn btn-primary">
-            Get in touch →
-          </Link>
-          <div className="cta-trust-row">
-            <span className="cta-trust-pill">📍 Lahore, Pakistan</span>
-            <span className="cta-trust-pill">⚡ Usually replies within a day</span>
-            <span className="cta-trust-pill">💼 Freelance & internships</span>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+.about-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.about-split > div {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 860px) {
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.care-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.about-split .now-status {
+  flex: 1;
+}
+
+.care-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+}
+
+.fact span:first-child {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fact span:last-child {
+  font-weight: 500;
+}
+.about-cta {
+  margin: 20px 0 4px;
+}
+
+.about-photo-ring {
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+.about-photo {
+  aspect-ratio: 1 / 1;
+  background: var(--section); /* shown in the reserved space while the image loads */
 }

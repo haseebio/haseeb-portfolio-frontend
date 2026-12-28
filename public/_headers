@@ -1,0 +1,19 @@
+# HTML (every route is served from index.html): always revalidate so a new deploy shows at once
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Hashed Vite build output: file name changes on every change, safe to keep for a year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images with stable names: 30 days. Change the file name when the image changes.
+/*.webp
+  Cache-Control: public, max-age=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.jpeg
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=2592000
+/*.pdf
+  Cache-Control: public, max-age=2592000

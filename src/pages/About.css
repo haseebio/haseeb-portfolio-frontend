@@ -168,3 +168,16 @@
 .fact span:last-child {
   font-weight: 500;
 }
+.about-cta {
+  margin: 20px 0 4px;
+}
+
+.about-photo-ring {
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+.about-photo {
+  aspect-ratio: 1 / 1;
+  background: var(--section); /* shown in the reserved space while the image loads */
+}

@@ -20,6 +20,7 @@ import { useTheme } from './hooks/useTheme';
 import { useJsonLd } from './hooks/useJsonLd';
 import { useNoIndex } from './hooks/useNoIndex';
 import { profile } from './data/portfolio';
+import './styles/polish.css';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
