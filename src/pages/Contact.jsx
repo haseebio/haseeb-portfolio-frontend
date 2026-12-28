@@ -29,10 +29,10 @@ const faqItems = [
   },
   {
     q: 'Is haseebio the same person as Muhammad Haseeb Ur Rehman?',
-    a: `Yes. haseebio and ${profile.name} refer to the same person.`,
+    a: `Yes. haseebio, Haseeb dev, and ${profile.name} all refer to the same person.`,
   },
   {
-    q: 'What does haseebio build?',
+    q: 'What does Haseeb dev build?',
     a: 'Full-stack products end to end \u2014 AI-powered ticket triage, tech-stack analysis tools, real-time apps, and e-commerce platforms.',
   },
 ];

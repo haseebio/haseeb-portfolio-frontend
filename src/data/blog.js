@@ -956,7 +956,7 @@ export const blogPosts = [
       },
       {
         q: 'Who is haseebio?',
-        a: 'haseebio is the handle of Muhammad Haseeb Ur Rehman, a full stack developer in Lahore.',
+        a: 'haseebio is the handle of Muhammad Haseeb Ur Rehman, a full stack developer in Lahore. He is also searched as Haseeb dev.',
       },
       {
         q: 'How do I contact you?',
