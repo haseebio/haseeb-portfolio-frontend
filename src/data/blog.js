@@ -19,6 +19,149 @@
 
 export const blogPosts = [
   {
+    slug: 'how-i-built-shownest',
+    title: 'How I Built an AI Lead Qualification Platform for Real Estate (ShowNest)',
+    seoTitle: 'AI Lead Qualification for Real Estate: ShowNest',
+    excerpt:
+      'How I built ShowNest, an AI lead qualification platform for Dubai real-estate agents, with buyer chat, viewing booking and honest limits.',
+    date: '2026-12-29',
+    readTime: '5 min read',
+    tags: ['Case Study', 'ShowNest', 'AI'],
+    primaryKeyword: 'AI lead qualification',
+    secondaryKeywords: ['real-estate agents', 'Dubai', 'viewing booking', 'AI buyer chat', 'agent dashboard'],
+    body: [
+      {
+        type: 'p',
+        text: `I built ShowNest to fix one problem for Dubai real-estate agents: buyer enquiries arrive at all hours, and nobody qualifies the buyer or books the viewing fast enough. It is an AI lead qualification platform with a buyer chat, listing search, viewing booking and a live agent dashboard.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known as haseebio, a full stack developer in Pakistan. This case study covers what ShowNest does, how I checked it, and what is not connected yet.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know what AI lead qualification needs, what I built, and which claims I refuse to make.`,
+      },
+      { type: 'h', text: 'The problem' },
+      {
+        type: 'p',
+        text: `An agent can only answer so many messages. A buyer who writes at night often waits until morning, and by then they may have messaged another agent.`,
+      },
+      {
+        type: 'p',
+        text: `Slow replies are only half of it. Even a fast reply is wasted if nobody asks the buyer what they want, and nobody offers a viewing time.`,
+      },
+      { type: 'h', text: 'What AI lead qualification has to do' },
+      {
+        type: 'p',
+        text: `Qualifying a lead means turning a vague message into something an agent can act on. For a property buyer, that comes down to a few jobs.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Answer the buyer right away, at any hour.',
+          'Find out what they are looking for.',
+          'Match them to the agent\'s real listings.',
+          'Book a viewing, so the lead becomes an appointment.',
+          'Show the agent every lead in one place.',
+        ],
+      },
+      { type: 'h', text: 'What ShowNest includes' },
+      {
+        type: 'list',
+        items: [
+          'AI buyer chat.',
+          'Listing search over the agent\'s own listings.',
+          'Viewing booking.',
+          'A live agent dashboard.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `The stack is Next.js, Express, FastAPI, LangChain, PostgreSQL, Redis/Valkey, Socket.io, Gemini AI and Docker, deployed on Render. I built all of it alone, front to back.`,
+      },
+      { type: 'h', text: 'How I checked it' },
+      {
+        type: 'p',
+        text: `I count what I can count. By a script count, ShowNest is 178 files and 24,428 lines, with 41 REST endpoints plus GraphQL, 15 pages and 13 database tables. It has 293 automated checks.`,
+      },
+      {
+        type: 'p',
+        text: `A live test on 25 December passed 50 of 52 checks, including a verified demo viewing booking. That is 2 short of a clean pass, and I report it that way.`,
+      },
+      { type: 'h', text: 'The decision I care about most: what I do not claim' },
+      {
+        type: 'p',
+        text: `The idea starts from WhatsApp, where buyers already message agents. But WhatsApp sending needs a Meta token, and that is not connected yet. So I do not claim live WhatsApp replies.`,
+      },
+      {
+        type: 'p',
+        text: `What works today is the AI chat, the booking and the dashboard. The pilot with an agent has not started. I would rather say that than let someone assume more.`,
+      },
+      { type: 'h', text: 'Mistakes to avoid when building lead qualification' },
+      {
+        type: 'list',
+        items: [
+          'Letting the AI invent listings. Search the agent\'s real listings instead.',
+          'Stopping at a chat. A qualified lead needs a booked viewing.',
+          'Hiding leads inside the chat. The agent needs a dashboard.',
+          'Claiming a channel works before it is connected.',
+        ],
+      },
+      { type: 'h', text: 'What I would repeat on the next project' },
+      {
+        type: 'list',
+        items: [
+          'Count the build with a script instead of estimating.',
+          'Run a live test, and publish the real score.',
+          'Write down what is not connected before anyone asks.',
+          'Keep the demo bookable, so people can try it.',
+        ],
+      },
+      { type: 'h', text: 'Limits' },
+      {
+        type: 'p',
+        text: `ShowNest is my own product, built solo. The pilot has not started, so I have no results from real agents to share. The numbers above describe the build and my tests, not business outcomes.`,
+      },
+      { type: 'h', text: 'Try it' },
+      {
+        type: 'p',
+        text: `You can try the live app at [ShowNest](https://shownest-web.onrender.com) and read the code on [GitHub](https://github.com/haseebio/shownest). I also built [Night Desk](/projects), a demo of the same idea for clinics.`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Want an AI chat that qualifies leads and books appointments for your business? Send me a short description through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [How I Built a VRAM Calculator for Local LLMs](/blog/how-i-built-localnodeops), another case study of my own product, [AI Engineer in Pakistan](/blog/ai-engineer-in-pakistan), on AI agents and automation, and [Why I Put a Hard Budget Cap on Every AI Call](/blog/hard-budget-cap-on-every-ai-call), on controlling AI cost.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What is AI lead qualification?',
+        a: 'It is using AI to answer a new enquiry, find out what the buyer wants, and decide how to follow up. In ShowNest, the AI chat does that and then books a viewing.',
+      },
+      {
+        q: 'What does ShowNest do?',
+        a: 'It is a platform for Dubai real-estate agents. It has an AI buyer chat, listing search over the agent\'s listings, viewing booking and a live agent dashboard.',
+      },
+      {
+        q: 'Does ShowNest reply on WhatsApp?',
+        a: 'Not yet. WhatsApp sending needs a Meta token, and it is not connected. What works today is the AI chat, the booking and the dashboard.',
+      },
+      {
+        q: 'Is ShowNest tested?',
+        a: 'Yes. It has 293 automated checks, and a live test on 25 December passed 50 of 52 checks, including a verified demo viewing booking.',
+      },
+      {
+        q: 'Can I try ShowNest?',
+        a: 'Yes. The live app is at shownest-web.onrender.com, and the code is on GitHub. The pilot with an agent has not started yet.',
+      },
+    ],
+  },
+  {
     slug: 'how-i-built-localnodeops',
     title: 'How I Built a VRAM Calculator for Local LLMs (LocalNodeOps)',
     seoTitle: 'How I Built a VRAM Calculator for Local LLMs',

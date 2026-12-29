@@ -52,9 +52,16 @@
 
   <url>
     <loc>https://haseebio-portfolio.netlify.app/blog</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://haseebio-portfolio.netlify.app/blog/how-i-built-shownest</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
