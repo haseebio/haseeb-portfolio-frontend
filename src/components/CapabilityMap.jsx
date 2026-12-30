@@ -1,5 +1,7 @@
 // src/components/CapabilityMap.jsx
+import { useState } from 'react';
 import { capabilities } from '../data/portfolio';
+import CategoryTabs from './CategoryTabs';
 import { useReveal } from '../hooks/useReveal';
 import './CapabilityMap.css';
 
@@ -30,11 +32,17 @@ function CapabilityCard({ cap, index }) {
 }
 
 export default function CapabilityMap() {
+  const [tab, setTab] = useState('all');
+  const visible = tab === 'all' ? capabilities : capabilities.filter((cap) => cap.category === tab);
+
   return (
-    <div className="cap-grid">
-      {capabilities.map((cap, i) => (
-        <CapabilityCard key={cap.key} cap={cap} index={i} />
-      ))}
-    </div>
+    <>
+      <CategoryTabs active={tab} onChange={setTab} idPrefix="skills" />
+      <div className="cap-grid" role="tabpanel" id="skills-panel" aria-labelledby={`skills-tab-${tab}`} key={tab}>
+        {visible.map((cap, i) => (
+          <CapabilityCard key={cap.key} cap={cap} index={i} />
+        ))}
+      </div>
+    </>
   );
 }

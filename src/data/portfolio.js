@@ -68,9 +68,18 @@ export const pipelineStages = [
 ];
 
 // Merged from CV technical-skills section + existing project stack notes.
+// Shared by the /projects and /skills tabs. "all" is a combined view only.
+export const categories = [
+  { key: 'all', label: 'All' },
+  { key: 'fullstack', label: 'Full-Stack Engineering' },
+  { key: 'ai', label: 'AI Engineering' },
+  { key: 'data', label: 'Data Analytics' },
+];
+
 export const capabilities = [
   {
     key: 'frontend',
+    category: 'fullstack',
     icon: '🎨',
     title: 'Frontend',
     desc: 'Interfaces that respond fast and stay out of the way. React and Next.js for anything with routing and real state, TypeScript when a project is big enough to need it.',
@@ -82,6 +91,7 @@ export const capabilities = [
   },
   {
     key: 'backend',
+    category: 'fullstack',
     icon: '⚙️',
     title: 'Backend',
     desc: 'APIs, auth flows, and server-side logic — FastAPI when Python fits better, Express when it doesn\u2019t. Auth is never an afterthought.',
@@ -92,22 +102,19 @@ export const capabilities = [
     ],
   },
   {
-    key: 'data',
+    key: 'databases',
+    category: 'fullstack',
     icon: '🗄️',
-    title: 'Data',
-    desc: 'Picking the database based on the shape of the problem — relational for structured records, document-based for flexible schemas — plus Python for analysis, forecasting, and visualization when the data calls for it.',
+    title: 'Databases',
+    desc: 'Picking the database based on the shape of the problem — relational for structured records, document-based for flexible schemas.',
     tags: [
-      'MongoDB', 'Mongoose ODM', 'PostgreSQL', 'Redis', 'Python', 'scikit-learn', 'Matplotlib',
-      { name: 'pandas', note: 'A Python library for loading, cleaning and grouping tables of data.' },
-      { name: 'NumPy', note: 'A Python library for fast numerical arrays and maths.' },
-      { name: 'Seaborn', note: 'A Python library for clear statistical charts, built on Matplotlib.' },
-      { name: 'Exploratory Data Analysis (EDA)', note: 'Looking through a dataset with summaries and charts to find patterns before drawing conclusions.' },
-      { name: 'Data Analytics', note: 'Turning raw data into answers a business can act on.' },
+      'MongoDB', 'Mongoose ODM', 'PostgreSQL', 'Redis',
       { name: 'MySQL', note: 'A relational database for structured records.' },
     ],
   },
   {
     key: 'realtime',
+    category: 'fullstack',
     icon: '⚡',
     title: 'Real-time',
     desc: 'Live order updates, multi-room chat, anything that needs to feel instant instead of refreshed.',
@@ -117,7 +124,19 @@ export const capabilities = [
     ],
   },
   {
+    key: 'infra',
+    category: 'fullstack',
+    icon: '🚀',
+    title: 'Infra',
+    desc: 'Getting a project from local machine to something with CI, a live URL, and — usually — zero hosting cost.',
+    tags: [
+      'Git / GitHub', 'GitHub Actions CI/CD', 'Docker Compose', 'Vercel / Render / Netlify',
+      { name: 'AWS Services', note: 'Amazon\u2019s cloud services for hosting and infrastructure.' },
+    ],
+  },
+  {
     key: 'ai',
+    category: 'ai',
     icon: '✨',
     title: 'AI / Automation',
     desc: 'Structured AI calls with hard budget caps — never free-text parsing, always a defined schema. Also use AI tooling directly to build faster.',
@@ -129,13 +148,18 @@ export const capabilities = [
     ],
   },
   {
-    key: 'infra',
-    icon: '🚀',
-    title: 'Infra',
-    desc: 'Getting a project from local machine to something with CI, a live URL, and — usually — zero hosting cost.',
+    key: 'analytics',
+    category: 'data',
+    icon: '📊',
+    title: 'Python & Data',
+    desc: 'Python for analysis, forecasting, and visualization when the data calls for it.',
     tags: [
-      'Git / GitHub', 'GitHub Actions CI/CD', 'Docker Compose', 'Vercel / Render / Netlify',
-      { name: 'AWS Services', note: 'Amazon\u2019s cloud services for hosting and infrastructure.' },
+      'Python', 'scikit-learn', 'Matplotlib',
+      { name: 'pandas', note: 'A Python library for loading, cleaning and grouping tables of data.' },
+      { name: 'NumPy', note: 'A Python library for fast numerical arrays and maths.' },
+      { name: 'Seaborn', note: 'A Python library for clear statistical charts, built on Matplotlib.' },
+      { name: 'Exploratory Data Analysis (EDA)', note: 'Looking through a dataset with summaries and charts to find patterns before drawing conclusions.' },
+      { name: 'Data Analytics', note: 'Turning raw data into answers a business can act on.' },
     ],
   },
 ];
@@ -168,6 +192,7 @@ export const featuredProjects = [
   },
   {
     id: 'shownest',
+    category: 'fullstack',
     num: '02',
     title: 'ShowNest',
     tagline: 'WhatsApp AI qualification and viewing booking platform for Dubai real-estate agents',
@@ -183,6 +208,7 @@ export const featuredProjects = [
   },
   {
     id: 'night-desk',
+    category: 'ai',
     num: '03',
     title: 'Night Desk',
     tagline: 'AI enquiry answering and booking demo for agencies to show clients',
@@ -198,6 +224,7 @@ export const featuredProjects = [
   },
   {
     id: 'stackradar',
+    category: 'ai',
     num: '04',
     title: 'StackRadar',
     tagline: 'AI-powered tech-stack trend analyzer',
@@ -213,6 +240,7 @@ export const featuredProjects = [
   },
   {
     id: 'tickethandler',
+    category: 'ai',
     num: '05',
     title: 'TicketHandler',
     tagline: 'AI-powered support ticket triage',
@@ -231,6 +259,7 @@ export const featuredProjects = [
 export const otherProjects = [
   {
     id: 'openchat',
+    category: 'fullstack',
     num: '06',
     title: 'Real-Time Multi-Room Chat App',
     tagline: 'Socket.io-based multi-room chat',
@@ -246,6 +275,7 @@ export const otherProjects = [
   },
   {
     id: 'website-health-checker',
+    category: 'fullstack',
     num: '07',
     title: 'Website Health Checker',
     tagline: 'Core personal portfolio project',
@@ -261,6 +291,7 @@ export const otherProjects = [
   },
   {
     id: 'telco-churn-analysis',
+    category: 'data',
     num: '08',
     title: 'Telco Customer Churn Analysis',
     tagline: 'Data analytics learning project',

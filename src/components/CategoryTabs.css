@@ -1,0 +1,62 @@
+/* src/components/CategoryTabs.css */
+
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-disp);
+  font-weight: 600;
+  font-size: 15px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.cat-tab:hover {
+  border-color: var(--coral);
+  color: var(--ink);
+}
+
+/* Active state uses a border, fill and marker, not colour alone */
+.cat-tab.is-active {
+  border: 2px solid var(--coral);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cat-tab-mark {
+  font-size: 8px;
+  color: var(--coral);
+}
+
+@media (max-width: 560px) {
+  .cat-tab {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tab {
+    transition: none;
+  }
+}
+
+.projects-tabs-section {
+  padding: 24px 0 0;
+}
+
+.projects-tabs-section .cat-tabs {
+  margin-bottom: 0;
+}
