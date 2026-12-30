@@ -19,6 +19,129 @@
 
 export const blogPosts = [
   {
+    slug: 'what-is-data-analytics',
+    title: 'What Is Data Analytics? How I Learned It With a Telco Churn Project',
+    seoTitle: 'What Is Data Analytics? Learning It With Churn Data',
+    metaDescription:
+      'What data analytics is in plain words, and how I learned it with pandas and a telco churn project. Real numbers, honest limits.',
+    excerpt:
+      'What data analytics is in plain words, and what a 200-customer telco churn project taught me about pandas, charts and honest limits.',
+    date: '2026-12-30',
+    readTime: '5 min read',
+    tags: ['Data Analytics', 'Learning', 'Python'],
+    primaryKeyword: 'data analytics',
+    secondaryKeywords: ['haseebio', 'Haseeb dev', 'pandas', 'churn analysis', 'telco customer churn'],
+    body: [
+      {
+        type: 'p',
+        text: `Data analytics is turning raw data into an answer you can act on. I learned it by analysing telco customer churn with pandas, and found that month-to-month customers left far more often than two-year customers.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known online as haseebio and Haseeb dev, a full stack developer in Pakistan. This post explains data analytics in plain words and shows what my project found, including its limits.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know what data analytics is, how a churn analysis works, and why I do not call my result a cause.`,
+      },
+      { type: 'h', text: 'What data analytics is, in plain words' },
+      {
+        type: 'p',
+        text: `Data analytics starts with a question and a table of data. You clean the table, group it, count things and draw charts until the answer is visible.`,
+      },
+      {
+        type: 'p',
+        text: `A business uses it to answer questions like which customers leave, which product sells, or where money is lost. The tools I used are Python, pandas, matplotlib and seaborn, in a Jupyter notebook.`,
+      },
+      { type: 'h', text: 'How I learned it after web development' },
+      {
+        type: 'p',
+        text: `I came to this after web development, where I built features. Analytics asked for a different habit: instead of building a feature, I had to question a table.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'pandas to load and clean the data.',
+          'Grouping to compare customers by contract type.',
+          'Charts with matplotlib and seaborn to see the pattern.',
+        ],
+      },
+      { type: 'h', text: 'The problem I solved' },
+      {
+        type: 'p',
+        text: `The question was simple: which telecom customers leave, and why? Leaving is called churn, and it matters because a lost customer is lost monthly revenue.`,
+      },
+      { type: 'h', text: 'What the numbers showed' },
+      {
+        type: 'p',
+        text: `The dataset has 200 customers, and 37.0% of them churned. The split by contract type was the clear pattern.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Month-to-month contracts: 53.4% churn.',
+          'Two-year contracts: 8.6% churn.',
+          '84.3% of the lost monthly revenue came from month-to-month contracts.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `The gap between the two contract types is large. That is the kind of finding a business could act on.`,
+      },
+      { type: 'h', text: 'What I learned' },
+      {
+        type: 'list',
+        items: [
+          'A simple group-by can answer a real business question.',
+          'A chart makes a pattern obvious that a table hides.',
+          'Say what the data shows, and stop there.',
+        ],
+      },
+      { type: 'h', text: 'Limits' },
+      {
+        type: 'p',
+        text: `This is a learning project. It uses 200 rows of sample data, so it says little about any real telecom company. And the result is a correlation, not a cause: month-to-month contracts go with higher churn, but this data does not prove why.`,
+      },
+      { type: 'h', text: 'Next step: machine learning' },
+      {
+        type: 'p',
+        text: `Next I want to try machine learning on the same kind of data, to predict which customers might leave. I will build it as a separate project and publish its limits the same way.`,
+      },
+      { type: 'h', text: 'Try it' },
+      {
+        type: 'p',
+        text: `The notebook and charts are on [GitHub](https://github.com/haseebio/telco-churn-analysis). You can also see it on my [Work page](/projects).`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Have data and a question you want answered? Send me a short description through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [How I Built an AI Lead Qualification Platform for Real Estate](/blog/how-i-built-shownest), another case study of my own product, and [Hackathon to Production: Rebuilding StackRadar](/blog/stackradar-hackathon-to-production), where I used scikit-learn for forecasting.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What is data analytics?',
+        a: 'Data analytics is turning raw data into an answer you can act on, by cleaning it, grouping it, counting and charting it.',
+      },
+      {
+        q: 'What is churn analysis?',
+        a: 'Churn analysis studies which customers leave and what they have in common. In my project, contract type was the clearest pattern.',
+      },
+      {
+        q: 'What tools did you use?',
+        a: 'Python, pandas, matplotlib, seaborn and Jupyter.',
+      },
+      {
+        q: 'Does the churn result prove why customers leave?',
+        a: 'No. It is a correlation on 200 rows of sample data, so it shows a pattern and not a cause.',
+      },
+    ],
+  },
+  {
     slug: 'how-i-built-shownest',
     title: 'How I Built an AI Lead Qualification Platform for Real Estate (ShowNest)',
     seoTitle: 'AI Lead Qualification for Real Estate: ShowNest',
