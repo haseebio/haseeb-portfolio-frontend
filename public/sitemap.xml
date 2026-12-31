@@ -38,7 +38,7 @@
 
   <url>
     <loc>https://haseebio-portfolio.netlify.app/skills</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -52,9 +52,16 @@
 
   <url>
     <loc>https://haseebio-portfolio.netlify.app/blog</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://haseebio-portfolio.netlify.app/blog/why-month-to-month-customers-leave-first</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>

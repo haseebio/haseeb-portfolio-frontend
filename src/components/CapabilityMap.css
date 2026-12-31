@@ -122,3 +122,31 @@
   color: var(--ink-soft);
   line-height: 1.45;
 }
+
+.skill-toggle {
+  margin-top: 18px;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-disp);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.skill-toggle:hover {
+  border-color: var(--coral);
+}
+
+.skill-toggle:active {
+  transform: scale(0.98);
+}
+
+/* [hidden] must win over the display rules above */
+.skill-group[hidden],
+.skill-row[hidden] {
+  display: none;
+}

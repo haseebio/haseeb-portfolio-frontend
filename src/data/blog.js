@@ -19,6 +19,118 @@
 
 export const blogPosts = [
   {
+    slug: 'why-month-to-month-customers-leave-first',
+    title: 'Why Month-to-Month Customers Leave First: Lessons From My Telco Churn Analysis',
+    seoTitle: 'Why Month-to-Month Customers Leave First',
+    metaDescription:
+      'Month-to-month customers churned at 53.4% against 8.6% for two-year contracts in my telco churn analysis. Numbers, actions and limits.',
+    excerpt:
+      'What my 200-customer telco churn analysis showed about month-to-month contracts, lost revenue and first-year risk, with honest limits.',
+    date: '2026-12-31',
+    readTime: '4 min read',
+    tags: ['Data Analytics', 'Churn Analysis', 'Python'],
+    primaryKeyword: 'churn analysis',
+    secondaryKeywords: ['month-to-month contracts', 'telco customer churn', 'haseebio', 'Haseeb dev', 'lost revenue'],
+    body: [
+      {
+        type: 'p',
+        text: `Month-to-month customers leave first. In my telco churn analysis of 200 customers, month-to-month contracts churned at 53.4%, while two-year contracts churned at 8.6%. Those same month-to-month customers also made up most of the lost revenue.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known online as haseebio and Haseeb dev, a full stack developer in Pakistan learning data analytics. This post goes through what the churn analysis showed, what a business could do about it, and where the result stops.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know how contract type relates to churn in this dataset, and why I do not call it a cause.`,
+      },
+      { type: 'h', text: 'The contract finding' },
+      {
+        type: 'p',
+        text: `The dataset has 200 customers, and 37.0% of them churned. When I grouped customers by contract type, the gap was large.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Month-to-month contracts: 53.4% churn.',
+          'Two-year contracts: 8.6% churn.',
+        ],
+      },
+      {
+        type: 'p',
+        text: `Month-to-month customers churned at roughly six times the rate of two-year customers. A customer on a month-to-month plan can leave at any time, and in this data, many did.`,
+      },
+      { type: 'h', text: 'The revenue side' },
+      {
+        type: 'p',
+        text: `Churn rate is only half the story, because customers pay different amounts. So I also looked at lost monthly revenue.`,
+      },
+      {
+        type: 'p',
+        text: `84.3% of the lost monthly revenue came from month-to-month contracts. That makes this group both the most likely to leave and the largest source of lost revenue.`,
+      },
+      { type: 'h', text: 'The first-year risk' },
+      {
+        type: 'p',
+        text: `Tenure showed a second pattern. Customers in their first year churned at 51.7%, which is higher than the overall rate of 37.0%.`,
+      },
+      { type: 'h', text: 'What a business could do' },
+      {
+        type: 'p',
+        text: `These are ideas that follow from the pattern, not results I tested.`,
+      },
+      {
+        type: 'list',
+        items: [
+          'Offer longer contracts, so fewer customers sit on the plan that is easiest to leave.',
+          'Support new customers in their first year, since that is where the risk is highest.',
+          'Watch month-to-month customers closely, because they carry most of the lost revenue.',
+        ],
+      },
+      { type: 'h', text: 'Limits' },
+      {
+        type: 'p',
+        text: `This is a learning project on sample data with only 200 customers, so it says little about any real telecom company. The result is also a correlation, not a cause. Month-to-month contracts go with higher churn, but this data does not prove why customers leave.`,
+      },
+      { type: 'h', text: 'See the code' },
+      {
+        type: 'p',
+        text: `The notebook and charts are on [GitHub](https://github.com/haseebio/telco-churn-analysis). If you want the basics first, read [What Is Data Analytics? How I Learned It With a Telco Churn Project](/blog/what-is-data-analytics).`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Have customer data and a question about who leaves? Send me a short description through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [What Is Data Analytics? How I Learned It With a Telco Churn Project](/blog/what-is-data-analytics), the first post about this project, and [How I Built an AI Lead Qualification Platform for Real Estate](/blog/how-i-built-shownest), a case study of my own product.`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Why do month-to-month customers churn more?',
+        a: 'In my 200-customer dataset, month-to-month contracts churned at 53.4% against 8.6% for two-year contracts. The data shows the pattern, not the reason, so it does not prove why.',
+      },
+      {
+        q: 'How much revenue do month-to-month customers account for?',
+        a: 'In this dataset, 84.3% of the lost monthly revenue came from month-to-month contracts.',
+      },
+      {
+        q: 'What is the first-year churn risk?',
+        a: 'Customers in their first year churned at 51.7% in this dataset.',
+      },
+      {
+        q: 'Does this prove contracts cause churn?',
+        a: 'No. It is a correlation on 200 rows of sample data, so it shows a pattern and not a cause.',
+      },
+      {
+        q: 'Where is the code?',
+        a: 'The notebook and charts are on GitHub at haseebio/telco-churn-analysis.',
+      },
+    ],
+  },
+  {
     slug: 'what-is-data-analytics',
     title: 'What Is Data Analytics? How I Learned It With a Telco Churn Project',
     seoTitle: 'What Is Data Analytics? Learning It With Churn Data',

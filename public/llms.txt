@@ -16,6 +16,7 @@ Full-Stack Developer based in Lahore, Pakistan, building with React, Next.js, No
 - [Website Developer in Pakistan](https://haseebio-portfolio.netlify.app/blog/website-developer-in-pakistan)
 - [AI Engineer in Pakistan](https://haseebio-portfolio.netlify.app/blog/ai-engineer-in-pakistan)
 - [Hire a Web Developer in Pakistan](https://haseebio-portfolio.netlify.app/blog/hire-a-web-developer-in-pakistan)
+- [Why Month-to-Month Customers Leave First: Lessons From My Telco Churn Analysis](https://haseebio-portfolio.netlify.app/blog/why-month-to-month-customers-leave-first)
 - [What Is Data Analytics? How I Learned It With a Telco Churn Project](https://haseebio-portfolio.netlify.app/blog/what-is-data-analytics)
 - [AI Lead Qualification for Real Estate: How I Built ShowNest](https://haseebio-portfolio.netlify.app/blog/how-i-built-shownest)
 - [How I Built a VRAM Calculator for Local LLMs](https://haseebio-portfolio.netlify.app/blog/how-i-built-localnodeops)
