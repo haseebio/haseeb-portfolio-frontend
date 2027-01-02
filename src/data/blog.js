@@ -19,6 +19,178 @@
 
 export const blogPosts = [
   {
+    slug: 'pandas-for-beginners-telco-churn-analysis',
+    title: 'pandas for Beginners: How I Analysed 200 Customers Without Excel',
+    seoTitle: 'pandas for Beginners: Analysing 200 Customers',
+    metaDescription:
+      'A beginner walk-through of pandas with real code: load a CSV, group customers, compare churn rates and chart the result.',
+    excerpt:
+      'How I used pandas and Matplotlib to analyse 200 telco customers, with the real code, the mistake to avoid and honest limits.',
+    date: '2027-01-02',
+    readTime: '7 min read',
+    tags: ['Data Analytics', 'pandas', 'Python'],
+    primaryKeyword: 'pandas for beginners',
+    secondaryKeywords: ['pandas', 'Matplotlib', 'churn rate', 'groupby', 'haseebio', 'Haseeb dev', 'Jupyter'],
+    body: [
+      {
+        type: 'p',
+        text: `pandas lets you load a CSV, group customers and compare churn rates in a few lines of Python. I used it to analyse 200 telco customers without Excel. This post walks through the real code from my project, one step at a time.`,
+      },
+      {
+        type: 'p',
+        text: `I'm Muhammad Haseeb Ur Rehman, known online as haseebio and Haseeb dev, a full stack developer in Pakistan. I learned this after web development, so this is a beginner's guide to the workflow.`,
+      },
+      {
+        type: 'p',
+        text: `By the end, you'll know the basic pandas workflow and the one mistake I almost made.`,
+      },
+      { type: 'h', text: 'Why pandas and not Excel' },
+      {
+        type: 'p',
+        text: `Excel is fine for a quick look. With pandas, the whole analysis is code that you can rerun, test and share. If the data changes, you run it again and get the new answer.`,
+      },
+      {
+        type: 'p',
+        text: `The project is on [GitHub](https://github.com/haseebio/telco-churn-analysis). The dataset is a sample CSV of 200 customers, so it is learning data and not a real company's.`,
+      },
+      { type: 'h', text: 'Step 1: load the data' },
+      {
+        type: 'p',
+        text: `First I read the CSV into a table, which pandas calls a DataFrame. I also check that the columns I need are there. If one is missing, the code stops with a clear error instead of giving a wrong answer later.`,
+      },
+      {
+        type: 'code',
+        language: 'python',
+        code: "def load_customers(path=\"data/telco_sample_data.csv\"):\n    \"\"\"Read the CSV and fail loudly if the expected columns are missing.\"\"\"\n    df = pd.read_csv(path)\n    missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]\n    if missing:\n        raise ValueError(f\"Missing columns: {missing}\")\n    return df\n",
+      },
+      {
+        type: 'p',
+        text: `Here, pd.read_csv loads the file. The list comprehension finds any required column that is missing. If the list is not empty, the function raises an error.`,
+      },
+      { type: 'h', text: 'Step 2: prepare the data' },
+      {
+        type: 'p',
+        text: `Raw data is rarely ready to analyse. My churn column says Yes or No, which is awkward to count. So I add a True or False column called churned. Then I split tenure into groups.`,
+      },
+      {
+        type: 'code',
+        language: 'python',
+        code: "import pandas as pd\n\n\ndef prepare(df):\n    \"\"\"Return a copy with analysis-friendly columns added.\n\n    - churned: True/False version of the Yes/No churn label.\n    - TenureGroup: tenure bucket, because churn risk changes with age\n      of the account, not smoothly month by month.\n    \"\"\"\n    out = df.copy()\n    out[\"churned\"] = out[\"Churn\"].eq(\"Yes\")\n    out[\"TenureGroup\"] = pd.cut(\n        out[\"TenureMonths\"],\n        bins=[-1, 12, 24, 36, 48, 72],\n        labels=[\"0-12\", \"13-24\", \"25-36\", \"37-48\", \"49-72\"],\n    )\n    return out\n",
+      },
+      {
+        type: 'p',
+        text: `The eq("Yes") line turns Yes into True. Then pd.cut sorts each customer's tenure into a group: 0-12 months, 13-24, and so on. I work on a copy, so the original data stays untouched.`,
+      },
+      { type: 'h', text: 'Step 3: group by contract' },
+      {
+        type: 'p',
+        text: `Now for the question. Do some customers leave more than others? groupby splits the table by a column and calculates numbers for each group.`,
+      },
+      {
+        type: 'code',
+        language: 'python',
+        code: "def churn_by(df, column):\n    \"\"\"Churn count and rate for each value of a column.\n\n    Rate matters more than count: a big group naturally has more\n    churned customers even when its risk is low.\n    \"\"\"\n    table = df.groupby(column, observed=True)[\"churned\"].agg([\"count\", \"sum\", \"mean\"])\n    table[\"churn_rate_%\"] = (table[\"mean\"] * 100).round(1)\n    return table[[\"count\", \"sum\", \"churn_rate_%\"]]\n",
+      },
+      {
+        type: 'p',
+        text: `For each group, this gives the number of customers, the number who churned, and the churn rate. The rate is the average of the True or False column, multiplied by 100.`,
+      },
+      {
+        type: 'code',
+        language: 'python',
+        code: "from src.load_data import load_customers\nfrom src.clean_data import prepare\nfrom src.analysis import churn_by\n\ndf = prepare(load_customers())\nchurn_by(df, \"Contract\")\nchurn_by(df, \"TenureGroup\")\n",
+      },
+      {
+        type: 'p',
+        text: `Running it on the contract column gave the clearest pattern. Month-to-month customers churned at 53.4% (63 of 118 customers). Two-year customers churned at 8.6%. Across all 200 customers, 74 churned, which is 37.0%.`,
+      },
+      { type: 'h', text: 'The mistake I almost made: rate versus count' },
+      {
+        type: 'p',
+        text: `A count tells you how many customers left. A rate tells you what share of a group left. They can point in different directions.`,
+      },
+      {
+        type: 'p',
+        text: `A big group will usually have more leavers, even when its risk is low. So I compare groups by rate. The docstring in my function says the same thing.`,
+      },
+      { type: 'h', text: 'Step 4: the tenure finding' },
+      {
+        type: 'p',
+        text: `I ran the same function on the tenure groups. Customers in their first 12 months churned at 51.7%, which is 15 of 29 customers. That is well above the overall 37.0%.`,
+      },
+      {
+        type: 'p',
+        text: `Month-to-month customers also made up 84.3% of the lost monthly revenue. Both findings are in [Why Month-to-Month Customers Leave First](/blog/why-month-to-month-customers-leave-first).`,
+      },
+      { type: 'h', text: 'Step 5: draw the chart' },
+      {
+        type: 'p',
+        text: `A chart shows the gap faster than a table. I made one bar chart: churn rate by contract type. One chart, one message.`,
+      },
+      {
+        type: 'code',
+        language: 'python',
+        code: "import matplotlib\nmatplotlib.use(\"Agg\")  # save to file, no display needed\nimport matplotlib.pyplot as plt\n\n\ndef churn_by_contract_chart(table, path=\"charts/churn_by_contract.png\"):\n    \"\"\"Bar chart: churn rate by contract type (the strongest signal).\"\"\"\n    fig, ax = plt.subplots(figsize=(7, 4))\n    table[\"churn_rate_%\"].plot(kind=\"bar\", ax=ax, color=\"#C7381A\")\n    ax.set_ylabel(\"Churn rate (%)\")\n    ax.set_xlabel(\"Contract\")\n    ax.set_title(\"Month-to-month customers churn far more\")\n    plt.tight_layout()\n    fig.savefig(path, dpi=150)\n    plt.close(fig)\n    return path\n",
+      },
+      {
+        type: 'p',
+        text: `This is a Matplotlib bar chart, drawn through pandas. The Agg line tells Matplotlib to save to a file instead of opening a window. Seaborn is in the project's requirements, but this one chart did not need it.`,
+      },
+      { type: 'h', text: 'What I learned' },
+      {
+        type: 'list',
+        items: [
+          'Ask a business question first, then write code.',
+          'Compare rates, not raw counts.',
+          'Check the data before you trust it.',
+          'Split the code into small parts, so each one is easy to test.',
+          'Turn the numbers into one clear recommendation.',
+        ],
+      },
+      { type: 'h', text: 'Limits' },
+      {
+        type: 'p',
+        text: `This is a learning project. It uses a sample of 200 rows, so it says little about any real telecom company. The result is also a correlation, not a cause. The data shows a pattern, but it does not prove why customers leave.`,
+      },
+      { type: 'h', text: 'Next step: machine learning' },
+      {
+        type: 'p',
+        text: `This project only describes the past. It has no predictive model. Next I want to learn machine learning, to predict which customers might leave. If you are new to this field, start with [What Is Data Analytics? How I Learned It With a Telco Churn Project](/blog/what-is-data-analytics).`,
+      },
+      { type: 'h', text: 'Next step' },
+      {
+        type: 'p',
+        text: `Want help turning a spreadsheet into answers? Send me a short description through the [Contact page](/contact), and I'll reply with questions.`,
+      },
+      {
+        type: 'p',
+        text: `Also on this site: [What Is Data Analytics? How I Learned It With a Telco Churn Project](/blog/what-is-data-analytics), [Why Month-to-Month Customers Leave First](/blog/why-month-to-month-customers-leave-first), and the code on [GitHub](https://github.com/haseebio/telco-churn-analysis).`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Can I analyse data with pandas without Excel?',
+        a: 'Yes. pandas loads a CSV, groups rows and calculates rates in Python. I analysed 200 customers this way.',
+      },
+      {
+        q: 'What is the difference between churn rate and churn count?',
+        a: 'Count is how many customers left. Rate is the share of a group that left. Compare groups by rate, because bigger groups have more leavers.',
+      },
+      {
+        q: 'What does groupby do in pandas?',
+        a: 'It splits a table by a column, such as contract type, and calculates numbers for each group.',
+      },
+      {
+        q: 'Which chart library did you use?',
+        a: 'Matplotlib, drawn through pandas. Seaborn is in the project\'s requirements, but the one chart did not need it.',
+      },
+      {
+        q: 'Is the result a cause?',
+        a: 'No. It is a correlation on 200 rows of sample data, so it shows a pattern and not a cause.',
+      },
+    ],
+  },
+  {
     slug: 'why-month-to-month-customers-leave-first',
     title: 'Why Month-to-Month Customers Leave First: Lessons From My Telco Churn Analysis',
     seoTitle: 'Why Month-to-Month Customers Leave First',
