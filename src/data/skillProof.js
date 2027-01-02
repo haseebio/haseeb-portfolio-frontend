@@ -58,7 +58,7 @@ export const skillProof = {
   'Matplotlib': { projects: ['Telco Churn Analysis'], label: 'Churn charts in' },
   'pandas': { projects: ['Telco Churn Analysis'] },
   'NumPy': { note: `Numerical arrays and maths. ${NONE}` },
-  'Seaborn': { projects: ['Telco Churn Analysis'] },
+  'Seaborn': { note: 'Learning. Listed in the Telco project requirements, not used in its chart.' },
   'Exploratory Data Analysis (EDA)': { projects: ['Telco Churn Analysis'] },
   'Data Analytics': { projects: ['Telco Churn Analysis'] },
 };
