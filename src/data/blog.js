@@ -335,7 +335,7 @@ export const blogPosts = [
       },
       {
         type: 'p',
-        text: `A business uses it to answer questions like which customers leave, which product sells, or where money is lost. The tools I used are Python, pandas, matplotlib and seaborn, in a Jupyter notebook.`,
+        text: `A business uses it to answer questions like which customers leave, which product sells, or where money is lost. The tools I used are Python, pandas, Matplotlib and Jupyter. Seaborn is in the project's requirements, but the chart uses Matplotlib.`,
       },
       { type: 'h', text: 'How I learned it after web development' },
       {
@@ -347,7 +347,7 @@ export const blogPosts = [
         items: [
           'pandas to load and clean the data.',
           'Grouping to compare customers by contract type.',
-          'Charts with matplotlib and seaborn to see the pattern.',
+          'Charts with Matplotlib to see the pattern. Seaborn is in the project\'s requirements, but this chart did not need it.',
         ],
       },
       { type: 'h', text: 'The problem I solved' },
@@ -417,7 +417,7 @@ export const blogPosts = [
       },
       {
         q: 'What tools did you use?',
-        a: 'Python, pandas, matplotlib, seaborn and Jupyter.',
+        a: 'Python, pandas, Matplotlib and Jupyter. Seaborn is listed in the project requirements, but the chart uses Matplotlib.',
       },
       {
         q: 'Does the churn result prove why customers leave?',
